@@ -56,6 +56,7 @@
 - [Passer d’Excel à un CRM sans perdre ses données](https://onlee.fr/blog/passer-d-excel-a-un-crm/) (22/11/2026) : Passer d’Excel à un CRM sans perdre tes données : inventaire, nettoyage, export CSV en UTF-8, import test, vérification, bascule et formation de l’équipe.
 - [Quelles tâches automatiser en premier dans une PME ?](https://onlee.fr/blog/taches-a-automatiser-en-premier/) (22/11/2026) : Automatiser les tâches répétitives en PME : 5 questions pour choisir la première, des exemples, ce qui peut attendre, et un test avec relecture.
 - [Ranger les articles de ton blog en silos pour le SEO](https://onlee.fr/blog/articles-en-silos-seo/) (23/11/2026) : Silo SEO expliqué simplement : un thème par service, une page principale, des articles qui répondent à tes clients et des liens qui ont du sens.
+- [Changer de CRM : la méthode pour reprendre ses données](https://onlee.fr/blog/changer-de-crm/) (02/12/2026) : Changer de CRM : inventaire, export des données, correspondance des champs, ordre d’import, tests et bascule. La méthode pour reprendre tes données.
 
 ## English
 

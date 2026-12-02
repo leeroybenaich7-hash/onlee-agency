@@ -295,6 +295,14 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://onlee.fr/blog/changer-de-crm/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onlee.fr/blog/changer-de-crm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onlee.fr/blog/changer-de-crm/"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://onlee.fr/en/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://onlee.fr/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://onlee.fr/en/"/>
