@@ -398,6 +398,9 @@ var __EN = document.documentElement.lang === 'en';   /* textes en anglais sur le
       var bs = carte.querySelectorAll("button"); for (var i = 0; i < bs.length; i++) bs[i].disabled = true;
       carte.focus({ preventScroll: true });
       setTimeout(function () {
+        /* 04/12/2026 : invitation au Club juste APRÈS le choix (le choix reste seul et neutre), au premier choix seulement.
+           Le bandeau se transforme en notification, puis il est retiré. Code : en bas de ce fichier. */
+        if (avant === null && window.onleeClub && window.onleeClub.apres(carte, function () { fermer(null); })) return;
         fermer(function () { if (c !== "oui" && !DEMO && (avant === "oui" || clarityCharge || pixelCharge)) location.reload(); });
       }, CALME ? 1100 : (c === "oui" ? 1750 : 1650));
     }
@@ -475,4 +478,173 @@ var __EN = document.documentElement.lang === 'en';   /* textes en anglais sur le
     })();
     setTimeout(ouvrirTard, 2500);   // filet
   }
+})();
+
+/* onlee — invitation au Club juste APRÈS le choix des cookies · EN LIGNE le 04/12/2026
+   Version 4 + phrase A, choisies par Leeroy (« top jiame la version 4 », « go mets-la en ligne », transmis par le QG).
+   Labo et autres versions : labo/club-invitation/ (jamais en ligne).
+   Règles :
+   - le choix des cookies reste seul et neutre : l'invitation n'apparaît qu'APRÈS « Accepter » ou « Refuser », au premier choix ;
+   - le bandeau se transforme en douceur en notification (une ligne), qui ne bloque pas la page ;
+   - montrée une seule fois : fermée ou vue = plus rien pendant 30 jours, rejointe = plus rien pendant 1 an (stockage local) ;
+   - téléphone : pastille flottante au-dessus de la barre d'accueil, se ferme aussi en la glissant vers le bas ;
+   - clics comptés par le compteur maison (type « clic ») ; rien n'est envoyé depuis localhost ;
+   - pages françaises seulement, et pas sur les pages du Club elles-mêmes. */
+(function () {
+  if (document.documentElement.lang === "en") return;
+  if (/^\/(club|rejoindre-le-club)\//.test(location.pathname)) return;
+
+  var LIEN = "/club/";
+  var CLE = "onlee_club_invit", JOUR = 864e5, V = "V4";
+  var CALME = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var C = "cubic-bezier(.22,.8,.24,1)";
+
+  function peutMontrer() {
+    try {
+      var v = JSON.parse(localStorage.getItem(CLE) || "null");
+      if (!v) return true;
+      return Date.now() - v.le > (v.etat === "rejoint" ? 365 : 30) * JOUR;
+    } catch (_) { return true; }
+  }
+  function marquer(etat) { try { localStorage.setItem(CLE, JSON.stringify({ etat: etat, le: Date.now() })); } catch (_) {} }
+
+  /* compteur maison (même adresse et mêmes exclusions que js/trafic.js) */
+  function compter(label) {
+    try {
+      var moi = false; try { moi = localStorage.getItem("onlee_moi") === "1"; } catch (_) {}
+      if (moi || navigator.webdriver || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return;
+      var b = JSON.stringify({ type: "clic", label: label, cible: LIEN, site: "onlee", path: location.pathname });
+      var E = "https://cockpit-drab-psi.vercel.app/api/t";
+      if (navigator.sendBeacon && navigator.sendBeacon(E, b)) return;
+      fetch(E, { method: "POST", body: b, keepalive: true, mode: "no-cors" }).catch(function () {});
+    } catch (_) {}
+  }
+
+  var X = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l9 9M11.5 2.5l-9 9"/></svg>';
+  var CONTENU = '<div class="ci-notif"><img class="ci-avatar" src="/assets/leeroy-visage.webp" width="40" height="40" alt="">' +
+    '<div class="ci-txt"><h2 id="ci-titre">Rejoins le Club.</h2><p>Groupe WhatsApp gratuit</p></div>' +
+    '<a class="ci-btn" href="' + LIEN + '" data-ci="rejoindre" aria-label="Rejoindre le Club sur WhatsApp">Rejoindre</a>' +
+    '<button type="button" class="ci-x" data-ci="fermer" aria-label="Fermer l’invitation">' + X + '</button></div>';
+
+  var css = [
+    "#club-invit{position:fixed;z-index:10000;right:24px;bottom:24px;width:420px;max-width:calc(100vw - 24px);padding:10px 10px 10px 12px;border-radius:22px;background:rgba(255,255,255,.97);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:#0E0F13;border:1px solid rgba(14,15,19,.07);box-shadow:0 1px 2px rgba(14,15,19,.06),0 18px 50px -18px rgba(14,15,19,.38);font:400 14.5px/1.5 Inter,system-ui,-apple-system,'Helvetica Neue',sans-serif;-webkit-font-smoothing:antialiased;text-align:left}",
+    "#club-invit *{box-sizing:border-box}",
+    "#club-invit .ci-in{opacity:0;transform:translateY(6px);transition:opacity .32s ease,transform .45s " + C + "}",
+    "#club-invit.ci-pret .ci-in{opacity:1;transform:none}",
+    "#club-invit.ci-part{opacity:0;transform:translateY(14px);transition:opacity .28s ease,transform .4s " + C + "}",
+    "#club-invit .ci-notif{display:flex;align-items:center;gap:11px}",
+    "#club-invit .ci-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}",
+    "#club-invit .ci-txt{flex:1;min-width:0}",
+    "#club-invit h2{margin:0;padding:0;font:700 15.5px/1.2 'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-.01em;color:#0E0F13}",
+    "#club-invit p{margin:2px 0 0;font-size:12.5px;line-height:1.3;color:#6B6C74;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+    "#club-invit .ci-btn{flex:none;display:flex;align-items:center;justify-content:center;height:34px;padding:0 15px;border-radius:999px;background:#0055FF;color:#fff;font-weight:600;font-size:13.5px;text-decoration:none;transition:background-color .2s}",
+    "#club-invit .ci-btn:hover{background:#0045D1}",
+    "#club-invit .ci-x{flex:none;width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:50%;cursor:pointer;background:transparent;color:#8A8B93;transition:background-color .2s}",
+    "#club-invit .ci-x:hover{background:#F2F3F5;color:#0E0F13}",
+    "#club-invit .ci-x svg{width:12px;height:12px}",
+    "#club-invit :focus-visible{outline:2px solid #3D7BFF;outline-offset:2px}",
+    ".ci-coque{position:fixed;z-index:10000;pointer-events:none;opacity:0;box-shadow:0 1px 2px rgba(14,15,19,.05),0 30px 80px -20px rgba(14,15,19,.28);transition:opacity .22s ease}",
+    /* téléphone : pastille flottante façon iPhone */
+    "@media (max-width:560px){" +
+      "#club-invit{left:10px;right:10px;width:auto;max-width:none;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:26px;padding:10px 6px 10px 11px;touch-action:none;box-shadow:0 1px 2px rgba(14,15,19,.06),0 14px 40px -14px rgba(14,15,19,.4)}" +
+      "#club-invit .ci-notif{gap:9px}" +
+      "#club-invit .ci-btn{position:relative;height:38px;padding:0 13px;font-size:14px}" +
+      "#club-invit .ci-btn::after{content:'';position:absolute;left:-2px;right:-2px;top:-5px;bottom:-5px}" +
+      "#club-invit .ci-x{position:relative;width:32px;height:32px}" +
+      "#club-invit .ci-x::after{content:'';position:absolute;inset:-7px -6px}" +
+    "}",
+    "@media (max-width:380px){#club-invit .ci-notif{gap:8px}#club-invit .ci-avatar{width:36px;height:36px}#club-invit p{font-size:11.5px}#club-invit .ci-btn{padding:0 11px;font-size:13px}}",
+    /* tant qu'elle est ouverte sur téléphone : le bouton « Retour » passe au-dessus, et le bas de page lui laisse la place */
+    "@media (max-width:560px){html.ci-ouvert .retour-onlee{bottom:calc(var(--ci-h,64px) + 22px + env(safe-area-inset-bottom))}html.ci-ouvert .opied-bas{padding-bottom:calc(var(--ci-h,64px) + 90px + env(safe-area-inset-bottom))}}",
+    "@media (prefers-reduced-motion:reduce){#club-invit *,#club-invit{transition:none!important;animation:none!important}}"
+  ].join("\n");
+
+  var panneau = null;
+  function place(p) {
+    var h = document.documentElement;
+    if (p) { h.style.setProperty("--ci-h", p.offsetHeight + "px"); h.classList.add("ci-ouvert"); }
+    else { h.classList.remove("ci-ouvert"); h.style.removeProperty("--ci-h"); }
+  }
+  function clavier(ev) { if ((ev.key === "Escape" || ev.key === "Esc") && panneau) { compter("Club · invitation après cookies · Fermer (" + V + ")"); fermer(); } }
+
+  function construire() {
+    var p = document.createElement("div");
+    p.id = "club-invit";
+    p.setAttribute("role", "dialog"); p.setAttribute("aria-labelledby", "ci-titre");
+    p.setAttribute("data-cookies-libre", "");
+    p.innerHTML = '<div class="ci-in">' + CONTENU + '</div>';
+    p.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest && ev.target.closest("[data-ci]");
+      if (!b) return;
+      if (b.getAttribute("data-ci") === "rejoindre") { marquer("rejoint"); compter("Club · invitation après cookies · Rejoindre (" + V + ")"); }
+      else { compter("Club · invitation après cookies · Fermer (" + V + ")"); fermer(); }
+    });
+    /* glisser vers le bas avec le doigt = même effet que la croix */
+    var y0 = null, dy = 0;
+    p.addEventListener("touchstart", function (ev) {
+      if (ev.touches.length !== 1) return;
+      y0 = ev.touches[0].clientY; dy = 0; p.style.transition = "none";
+    }, { passive: true });
+    p.addEventListener("touchmove", function (ev) {
+      if (y0 === null) return;
+      dy = Math.max(0, ev.touches[0].clientY - y0);
+      p.style.transform = dy ? "translateY(" + dy + "px)" : ""; p.style.opacity = dy ? String(Math.max(.25, 1 - dy / 150)) : "";
+    }, { passive: true });
+    function finGlisse() {
+      if (y0 === null) return; y0 = null;
+      if (dy > 45) { compter("Club · invitation après cookies · Fermer en glissant (" + V + ")"); fermer(true); }
+      else { p.style.transition = "transform .35s " + C + ",opacity .25s ease"; p.style.transform = ""; p.style.opacity = ""; }
+      dy = 0;
+    }
+    p.addEventListener("touchend", finGlisse); p.addEventListener("touchcancel", finGlisse);
+    return p;
+  }
+
+  function fermer(glisse) {
+    if (!panneau) return;
+    marquer("ferme"); document.removeEventListener("keydown", clavier);
+    var p = panneau; panneau = null; place(null);
+    if (CALME) { p.remove(); return; }
+    if (glisse) {
+      p.style.transition = "transform .3s " + C + ",opacity .25s ease";
+      p.style.transform = "translateY(140%)"; p.style.opacity = "0";
+      setTimeout(function () { p.remove(); }, 340); return;
+    }
+    p.classList.add("ci-part"); setTimeout(function () { p.remove(); }, 420);
+  }
+
+  /* appelée par le bandeau cookies : le bandeau (carte) se transforme en invitation */
+  function apres(carte, fermerCookies) {
+    if (!peutMontrer()) return false;
+    var s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
+    var p = construire(); panneau = p; marquer("vu");
+    document.addEventListener("keydown", clavier);
+    if (CALME || !carte) { document.body.appendChild(p); p.classList.add("ci-pret"); place(p); fermerCookies(); return true; }
+
+    var S = carte.getBoundingClientRect();
+    p.style.visibility = "hidden"; document.body.appendChild(p);
+    var F = p.getBoundingClientRect();
+    var coque = document.createElement("div"); coque.className = "ci-coque";
+    var cs = coque.style;
+    cs.left = S.left + "px"; cs.top = S.top + "px"; cs.width = S.width + "px"; cs.height = S.height + "px";
+    cs.borderRadius = "26px"; cs.background = "#fff";
+    document.body.appendChild(coque);
+    coque.getBoundingClientRect();
+    cs.opacity = "1";                                     // 1. la carte cookies se vide en douceur
+    setTimeout(function () {
+      carte.style.visibility = "hidden";                  // la coque la recouvre : on cache la carte d'origine
+      fermerCookies();                                    // la boîte et le voile des cookies s'effacent
+      var d = ".62s " + C;
+      cs.transition = "left " + d + ",top " + d + ",width " + d + ",height " + d + ",border-radius " + d;
+      cs.left = F.left + "px"; cs.top = F.top + "px"; cs.width = F.width + "px"; cs.height = F.height + "px";   // 2. elle glisse à sa place
+      cs.borderRadius = getComputedStyle(p).borderTopLeftRadius;
+      setTimeout(function () {                            // 3. l'invitation apparaît dedans
+        p.style.visibility = ""; place(p); requestAnimationFrame(function () { p.classList.add("ci-pret"); });
+        setTimeout(function () { coque.remove(); }, 60);
+      }, 640);
+    }, 240);
+    return true;
+  }
+
+  window.onleeClub = { apres: apres };
 })();
