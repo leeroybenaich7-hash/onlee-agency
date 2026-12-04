@@ -303,6 +303,14 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://onlee.fr/blog/juger-une-pub-facebook/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://onlee.fr/blog/juger-une-pub-facebook/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onlee.fr/blog/juger-une-pub-facebook/"/>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://onlee.fr/en/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://onlee.fr/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://onlee.fr/en/"/>
