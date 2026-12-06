@@ -319,6 +319,11 @@ li.ok .coche svg{opacity:1;transform:none}
 
 /* ================================== LES SITES ================================== */
 .sites{padding:30px 0 10px}
+.sites-index{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding-top:clamp(40px,5vw,64px)}
+.sites-index>span{font:700 11.5px var(--corps);letter-spacing:.14em;text-transform:uppercase;color:#8B8D96;margin-right:6px}
+.sites-index a{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 15px;border-radius:999px;background:var(--gris-fond);color:var(--encre);font-size:14px;font-weight:600;text-decoration:none;transition:background .25s}
+.sites-index a:hover{background:#E8E8EB}
+.sites-index a:focus-visible{outline:2px solid var(--bleu);outline-offset:2px}
 .sites .entete{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end;padding-bottom:10px}
 .sites .entete .chapo{margin:0}
 @media(max-width:900px){.sites .entete{grid-template-columns:1fr;gap:0}.sites .entete .chapo{margin-top:20px}}
@@ -637,6 +642,12 @@ li.ok .coche svg{opacity:1;transform:none}
 <!-- ============================== LES SITES ============================== -->
 <section class="sites" id="sites">
   <div class="wrap">
+    <!-- 06/12/2026 : les sites de la page en vrais liens, lisibles sans JavaScript (Google et les IA) -->
+    <nav class="sites-index" aria-label="The sites on this page">
+      <span>The sites on this page</span>
+      <a href="https://nao-pilates.vercel.app/" target="_blank" rel="noopener">nao · studio pilates <span aria-hidden="true">↗</span></a>
+      <a href="https://homestudiopilates.com/" target="_blank" rel="noopener">Home Studio Pilates <span aria-hidden="true">↗</span></a>
+    </nav>
     <div id="projets"></div>
   </div>
 </section>
@@ -801,6 +812,9 @@ var SITES = [
   { id:'nao', nom:'nao · studio pilates', court:'nao', metier:'Pilates coach', url:'nao-pilates.vercel.app', lien:'https://nao-pilates.vercel.app/', fond:'#FCECDF', teinte:'#F9E4D6',
     fait:"A site that looks like her. Booking takes one message.",
     points:['Her colours, everywhere','English, French, Hebrew','Booking via WhatsApp'] },
+  { id:'hsp', nom:'Home Studio Pilates', court:'Home Studio', metier:'Pilates at home', url:'homestudiopilates.com', lien:'https://homestudiopilates.com/', fond:'#5C1F2B', sombre:true, teinte:'#EFE7DD',
+    fait:"A store in three languages. The Hebrew reads right to left.",
+    points:['Shopify store','English, French, Hebrew','A journal of tips, built for Google'] },
   { id:'jofre', nom:'Jofre Tapis Logo', court:'Jofre', metier:'Mat manufacturer', url:'jofre-tapis-logo.fr', lien:null, note:'New version in progress', fond:'#FFFFFF', teinte:'#EEEBE5',
     fait:"His work first. One page per trade.",
     points:['A wall of real photos','Restaurant, hotel, optician…','Google ranking kept'] }
