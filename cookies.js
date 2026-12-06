@@ -460,7 +460,7 @@ var __EN = document.documentElement.lang === 'en';   /* textes en anglais sur le
   }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", lienGerer, { once: true }); else lienGerer();
-  window.onleeCookies = { ouvrir: bandeau };
+  window.onleeCookies = { ouvrir: bandeau, choix: lire };
 
   var c = lire();
   if (c === "oui") accepter();
@@ -480,13 +480,16 @@ var __EN = document.documentElement.lang === 'en';   /* textes en anglais sur le
   }
 })();
 
-/* onlee — invitation au Club juste APRÈS le choix des cookies · EN LIGNE le 04/12/2026
-   Version 4 + phrase A, choisies par Leeroy (« top jiame la version 4 », « go mets-la en ligne », transmis par le QG).
+/* onlee — invitation au Club · V4 + phrase A EN LIGNE le 04/12/2026 (« go mets-la en ligne », transmis par le QG).
+   04/12/2026, demande de Leeroy (« il faut qu'elle apparaisse tout le temps dès le lancement », « À chaque visite ») :
+   elle n'est plus liée au premier choix des cookies.
    Labo et autres versions : labo/club-invitation/ (jamais en ligne).
    Règles :
-   - le choix des cookies reste seul et neutre : l'invitation n'apparaît qu'APRÈS « Accepter » ou « Refuser », au premier choix ;
-   - le bandeau se transforme en douceur en notification (une ligne), qui ne bloque pas la page ;
-   - montrée une seule fois : fermée ou vue = plus rien pendant 30 jours, rejointe = plus rien pendant 1 an (stockage local) ;
+   - à chaque visite, sur chaque page, jusqu'à ce que le visiteur la ferme ;
+   - fermée (croix, Échap ou glissement) = plus rien jusqu'à la visite suivante (nouvelle visite = plus de 30 min sans ouvrir de page) ;
+   - « Rejoindre » cliqué = plus rien pendant 1 an (il est déjà dans le groupe) ;
+   - visiteur qui n'a pas encore choisi ses cookies : le choix reste seul et neutre, l'invitation vient juste APRÈS
+     (le bandeau se transforme en notification) ; sinon elle arrive en douceur 1 s après l'ouverture de la page ;
    - téléphone : pastille flottante au-dessus de la barre d'accueil, se ferme aussi en la glissant vers le bas ;
    - clics comptés par le compteur maison (type « clic ») ; rien n'est envoyé depuis localhost ;
    - pages françaises seulement, et pas sur les pages du Club elles-mêmes. */
@@ -495,15 +498,27 @@ var __EN = document.documentElement.lang === 'en';   /* textes en anglais sur le
   if (/^\/(club|rejoindre-le-club)\//.test(location.pathname)) return;
 
   var LIEN = "/club/";
-  var CLE = "onlee_club_invit", JOUR = 864e5, V = "V4";
+  var CLE = "onlee_club_invit", PASSAGE = "onlee_club_passage", JOUR = 864e5, VISITE = 30 * 60e3, V = "V4";
+  var SOURCE = "après cookies";
   var CALME = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   var C = "cubic-bezier(.22,.8,.24,1)";
+
+  /* une visite = des pages ouvertes à moins de 30 min d'écart ; à une nouvelle visite, la fermeture précédente est oubliée */
+  try {
+    var avantPage = +localStorage.getItem(PASSAGE) || 0;
+    localStorage.setItem(PASSAGE, String(Date.now()));
+    if (Date.now() - avantPage > VISITE) {
+      var w = JSON.parse(localStorage.getItem(CLE) || "null");
+      if (w && w.etat !== "rejoint") localStorage.removeItem(CLE);
+    }
+  } catch (_) {}
 
   function peutMontrer() {
     try {
       var v = JSON.parse(localStorage.getItem(CLE) || "null");
       if (!v) return true;
-      return Date.now() - v.le > (v.etat === "rejoint" ? 365 : 30) * JOUR;
+      if (v.etat === "rejoint") return Date.now() - v.le > 365 * JOUR;
+      return v.etat !== "ferme";
     } catch (_) { return true; }
   }
   function marquer(etat) { try { localStorage.setItem(CLE, JSON.stringify({ etat: etat, le: Date.now() })); } catch (_) {} }
@@ -531,7 +546,9 @@ var __EN = document.documentElement.lang === 'en';   /* textes en anglais sur le
     "#club-invit *{box-sizing:border-box}",
     "#club-invit .ci-in{opacity:0;transform:translateY(6px);transition:opacity .32s ease,transform .45s " + C + "}",
     "#club-invit.ci-pret .ci-in{opacity:1;transform:none}",
-    "#club-invit.ci-part{opacity:0;transform:translateY(14px);transition:opacity .28s ease,transform .4s " + C + "}",
+    "#club-invit.ci-arrive{opacity:0;transform:translateY(18px);transition:opacity .35s ease,transform .55s " + C + "}",
+    "#club-invit.ci-arrive.ci-pret{opacity:1;transform:none}",
+    "#club-invit.ci-part,#club-invit.ci-arrive.ci-part{opacity:0;transform:translateY(14px);transition:opacity .28s ease,transform .4s " + C + "}",
     "#club-invit .ci-notif{display:flex;align-items:center;gap:11px}",
     "#club-invit .ci-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}",
     "#club-invit .ci-txt{flex:1;min-width:0}",
@@ -565,7 +582,7 @@ var __EN = document.documentElement.lang === 'en';   /* textes en anglais sur le
     if (p) { h.style.setProperty("--ci-h", p.offsetHeight + "px"); h.classList.add("ci-ouvert"); }
     else { h.classList.remove("ci-ouvert"); h.style.removeProperty("--ci-h"); }
   }
-  function clavier(ev) { if ((ev.key === "Escape" || ev.key === "Esc") && panneau) { compter("Club · invitation après cookies · Fermer (" + V + ")"); fermer(); } }
+  function clavier(ev) { if ((ev.key === "Escape" || ev.key === "Esc") && panneau) { compter("Club · invitation " + SOURCE + " · Fermer (" + V + ")"); fermer(); } }
 
   function construire() {
     var p = document.createElement("div");
@@ -576,8 +593,8 @@ var __EN = document.documentElement.lang === 'en';   /* textes en anglais sur le
     p.addEventListener("click", function (ev) {
       var b = ev.target && ev.target.closest && ev.target.closest("[data-ci]");
       if (!b) return;
-      if (b.getAttribute("data-ci") === "rejoindre") { marquer("rejoint"); compter("Club · invitation après cookies · Rejoindre (" + V + ")"); }
-      else { compter("Club · invitation après cookies · Fermer (" + V + ")"); fermer(); }
+      if (b.getAttribute("data-ci") === "rejoindre") { marquer("rejoint"); compter("Club · invitation " + SOURCE + " · Rejoindre (" + V + ")"); }
+      else { compter("Club · invitation " + SOURCE + " · Fermer (" + V + ")"); fermer(); }
     });
     /* glisser vers le bas avec le doigt = même effet que la croix */
     var y0 = null, dy = 0;
@@ -592,7 +609,7 @@ var __EN = document.documentElement.lang === 'en';   /* textes en anglais sur le
     }, { passive: true });
     function finGlisse() {
       if (y0 === null) return; y0 = null;
-      if (dy > 45) { compter("Club · invitation après cookies · Fermer en glissant (" + V + ")"); fermer(true); }
+      if (dy > 45) { compter("Club · invitation " + SOURCE + " · Fermer en glissant (" + V + ")"); fermer(true); }
       else { p.style.transition = "transform .35s " + C + ",opacity .25s ease"; p.style.transform = ""; p.style.opacity = ""; }
       dy = 0;
     }
@@ -617,7 +634,8 @@ var __EN = document.documentElement.lang === 'en';   /* textes en anglais sur le
   function apres(carte, fermerCookies) {
     if (!peutMontrer()) return false;
     var s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
-    var p = construire(); panneau = p; marquer("vu");
+    if (panneau) return false;
+    var p = construire(); panneau = p;
     document.addEventListener("keydown", clavier);
     if (CALME || !carte) { document.body.appendChild(p); p.classList.add("ci-pret"); place(p); fermerCookies(); return true; }
 
@@ -645,6 +663,23 @@ var __EN = document.documentElement.lang === 'en';   /* textes en anglais sur le
     }, 240);
     return true;
   }
+
+  /* visiteur qui a déjà choisi ses cookies : l'invitation arrive seule, 1 s après l'ouverture de la page */
+  function arrivee() {
+    if (panneau || !peutMontrer()) return;
+    var ck = window.onleeCookies;
+    if (!ck || ck.choix() === null) return;              // le bandeau cookies est là : l'invitation viendra après le choix
+    if (document.getElementById("cookies-bandeau") || document.querySelector(".cb-voile")) return;
+    SOURCE = "à l'arrivée";
+    var s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
+    var p = construire(); panneau = p;
+    document.addEventListener("keydown", clavier);
+    p.classList.add("ci-arrive"); document.body.appendChild(p); place(p);
+    p.getBoundingClientRect();
+    requestAnimationFrame(function () { p.classList.add("ci-pret"); });
+  }
+  function lancer() { setTimeout(arrivee, CALME ? 300 : 1000); }
+  if (document.readyState === "complete") lancer(); else window.addEventListener("load", lancer, { once: true });
 
   window.onleeClub = { apres: apres };
 })();
