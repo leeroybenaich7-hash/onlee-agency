@@ -2,8 +2,8 @@
 :root{
   --blanc:#FFFFFF; --gris-fond:#F4F4F5; --encre:#0E0F13; --texte:#64656D; --filet:rgba(0,0,0,.10);
   --bleu:#0055FF; --bleu-fonce:#0045D1; --bleu-pale:#EDF2FF;
-  --titre:"Bricolage Grotesque","Inter",-apple-system,sans-serif;
-  --corps:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --titre:"Bricolage Grotesque","Inter","Inter Repli",-apple-system,sans-serif;
+  --corps:"Inter","Inter Repli",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
   --courbe:cubic-bezier(.16,1,.3,1);
 }
 *{box-sizing:border-box}

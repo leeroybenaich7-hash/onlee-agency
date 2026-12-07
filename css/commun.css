@@ -5,8 +5,8 @@
    ===================================================================== */
 :root{
   --o-bleu:#0055FF; --o-bleu-f:#0045D1; --o-encre:#0E0F13; --o-texte:#64656D; --o-pale:#A3A4AB; --o-gris:#F4F4F5; --o-filet:rgba(14,15,19,.10);
-  --o-titre:"Bricolage Grotesque","Inter",-apple-system,sans-serif;
-  --o-corps:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --o-titre:"Bricolage Grotesque","Inter","Inter Repli",-apple-system,sans-serif;
+  --o-corps:"Inter","Inter Repli",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
   --o-courbe:cubic-bezier(.16,1,.3,1);
 }
 .onav *,.ofin *,.opied *{box-sizing:border-box}
