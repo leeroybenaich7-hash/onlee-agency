@@ -40,7 +40,7 @@ var __EN = document.documentElement.lang === 'en';   /* textes en anglais sur le
       notif: { ic: 'M', titre: (__EN ? 'Mehdi · stop done' : 'Mehdi · arrêt fait'), texte: (__EN ? 'Boulangerie Martin: photo and signature received.' : 'Boulangerie Martin : photo et signature reçues.') }
     }
   ];
-  var TOI = { n: '03', nom: (__EN ? 'Your software' : 'Ton logiciel'), type: (__EN ? 'Next on the list' : 'Le prochain de la liste'), c: '#0E0F13' };
+  var TOI = { n: '03', nom: (__EN ? 'Your software' : 'Votre logiciel'), type: (__EN ? 'Next on the list' : 'Le prochain de la liste'), c: '#0E0F13' };
   var TOUS = PROJETS.concat([TOI]), N = TOUS.length;
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -85,19 +85,19 @@ var __EN = document.documentElement.lang === 'en';   /* textes en anglais sur le
     var os = function (cl, k) { return '<i class="os ' + cl + '" style="--k:' + k + '"></i>'; };
     var lignes = ''; for (var r = 0; r < 4; r++) lignes += os('os-ligne', 9 + r);
     return '<article class="c3 c3-toi" data-i="' + i + '" style="--c:' + TOI.c + '">' +
-      (__EN ? '<div class="c3-texte"><span class="num">03</span><h2>Your software</h2>' : '<div class="c3-texte"><span class="num">03</span><h2>Ton logiciel</h2>') +
-      (__EN ? '<p class="phrase">The next one is yours.</p>' : '<p class="phrase">Le prochain, c’est le tien.</p>') +
-      (__EN ? '<ul class="etiquettes"><li>your trade</li><li>your customers</li><li>your tools</li></ul>' : '<ul class="etiquettes"><li>ton métier</li><li>tes clients</li><li>tes outils</li></ul>') +
-      (__EN ? '<p class="toi-p">30 minutes on the phone to see together whether custom software makes sense for you.</p>' : '<p class="toi-p">30 minutes au téléphone pour voir ensemble si un logiciel sur mesure a du sens pour toi.</p>') +
+      (__EN ? '<div class="c3-texte"><span class="num">03</span><h2>Your software</h2>' : '<div class="c3-texte"><span class="num">03</span><h2>Votre logiciel</h2>') +
+      (__EN ? '<p class="phrase">The next one is yours.</p>' : '<p class="phrase">Le prochain, c’est le vôtre.</p>') +
+      (__EN ? '<ul class="etiquettes"><li>your trade</li><li>your customers</li><li>your tools</li></ul>' : '<ul class="etiquettes"><li>votre métier</li><li>vos clients</li><li>vos outils</li></ul>') +
+      (__EN ? '<p class="toi-p">30 minutes on the phone to see together whether custom software makes sense for you.</p>' : '<p class="toi-p">30 minutes au téléphone pour voir ensemble si un logiciel sur mesure a du sens pour vous.</p>') +
       '<button class="btn btn-bleu btn-gros" ' + CAL + (__EN ? '>Book a call <span class="fleche">→</span></button></div>' : '>Réserver un appel <span class="fleche">→</span></button></div>') +
       '<div class="c3-scene"><div class="scene"><div class="scene-pose">' +
-        (__EN ? '<div class="navig navig-vide"><div class="navig-barre"><i></i><i></i><i></i><span>your-software.com</span></div>' : '<div class="navig navig-vide"><div class="navig-barre"><i></i><i></i><i></i><span>ton-logiciel.fr</span></div>') +
+        (__EN ? '<div class="navig navig-vide"><div class="navig-barre"><i></i><i></i><i></i><span>your-software.com</span></div>' : '<div class="navig navig-vide"><div class="navig-barre"><i></i><i></i><i></i><span>votre-logiciel.fr</span></div>') +
         '<div class="navig-ecran"><div class="chantier">' +
           '<div class="ch-cote">' + os('os-logo', 0) + os('os-menu', 1) + os('os-menu', 2) + os('os-menu', 3) + os('os-menu', 4) + '</div>' +
           '<div class="ch-corps">' + os('os-titre', 2) + '<div class="ch-chiffres">' + os('os-bloc', 4) + os('os-bloc', 5) + os('os-bloc', 6) + '</div>' +
           '<div class="ch-tableau">' + lignes + '</div></div>' +
-        (__EN ? '</div><span class="ch-mot">Your screen, to design together</span></div></div>' : '</div><span class="ch-mot">Ton écran, à dessiner ensemble</span></div></div>') +
-        (__EN ? '<div class="notif notif-scene"><span class="notif-ic" style="background:#0055FF">On</span><div class="notif-t"><p><b>Call booked</b><small>now</small></p><span>Thursday 10:00 · 30 min to talk about your project.</span></div></div>' : '<div class="notif notif-scene"><span class="notif-ic" style="background:#0055FF">On</span><div class="notif-t"><p><b>Appel réservé</b><small>maintenant</small></p><span>Jeudi 10:00 · 30 min pour parler de ton projet.</span></div></div>') +
+        (__EN ? '</div><span class="ch-mot">Your screen, to design together</span></div></div>' : '</div><span class="ch-mot">Votre écran, à dessiner ensemble</span></div></div>') +
+        (__EN ? '<div class="notif notif-scene"><span class="notif-ic" style="background:#0055FF">On</span><div class="notif-t"><p><b>Call booked</b><small>now</small></p><span>Thursday 10:00 · 30 min to talk about your project.</span></div></div>' : '<div class="notif notif-scene"><span class="notif-ic" style="background:#0055FF">On</span><div class="notif-t"><p><b>Appel réservé</b><small>maintenant</small></p><span>Jeudi 10:00 · 30 min pour parler de votre projet.</span></div></div>') +
       '</div></div></div></article>';
   }
 
@@ -148,7 +148,7 @@ var __EN = document.documentElement.lang === 'en';   /* textes en anglais sur le
     $$('button', ong).forEach(function (b, k) { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', String(k === i)); });
     $('#fl3g').disabled = i === 0; $('#fl3d').disabled = i === N - 1;
     $('#avanceI').style.transform = 'scaleX(' + ((i + 1) / N) + ')';
-    $('#avanceT').textContent = i < N - 1 ? TOUS[i].n + ' / 0' + N + (__EN ? ' · scroll for the next one' : ' · fais défiler pour la suite') : '03 / 0' + N;
+    $('#avanceT').textContent = i < N - 1 ? TOUS[i].n + ' / 0' + N + (__EN ? ' · scroll for the next one' : ' · faites défiler pour la suite') : '03 / 0' + N;
     placer();
   }
 

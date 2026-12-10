@@ -237,11 +237,11 @@ var __EN = document.documentElement.lang === 'en';   /* textes en anglais sur le
   /* 01 — CRM sur ordinateur (pipeline) */
   function crmBureau(x, X, Y, w, h, L, o){
     o = o || {};
-    fenetre(x, X, Y, w, h, { url: (__EN ? 'crm.your-company.com' : 'crm.ton-entreprise.fr') }, function(cx, cy, cw, ch, u){
+    fenetre(x, X, Y, w, h, { url: (__EN ? 'crm.your-company.com' : 'crm.votre-entreprise.fr') }, function(cx, cy, cw, ch, u){
       var SB = 25 * u;
       x.fillStyle = '#F7F8FA'; x.fillRect(cx, cy, SB, ch); ligne(x, cx + SB, cy, cx + SB, cy + ch, '#E6E8EE', .15 * u);
       bloc(x, cx + 2.6 * u, cy + 2.8 * u, 4.6 * u, 4.6 * u, 1.1 * u, BLEU); T(x, 'T', cx + 4.9 * u, cy + 6.2 * u, 2.8 * u, 800, '#fff', { a: 'center', f: TITRE });
-      T(x, (__EN ? 'Your CRM' : 'Ton CRM'), cx + 8.6 * u, cy + 6 * u, 2.5 * u, 800, NOIR, { f: TITRE });
+      T(x, (__EN ? 'Your CRM' : 'Votre CRM'), cx + 8.6 * u, cy + 6 * u, 2.5 * u, 800, NOIR, { f: TITRE });
       [['Pipeline', 1], [(__EN ? 'Customers' : 'Clients')], [(__EN ? 'Quotes' : 'Devis')], [(__EN ? 'Calendar' : 'Agenda')], ['WhatsApp', 0, '2']].forEach(function(m, k){ var my = cy + 13.5 * u + k * 5.6 * u;
         if (m[1]) bloc(x, cx + 1.6 * u, my - 3.5 * u, SB - 3.2 * u, 5 * u, 1 * u, '#E6EEFF');
         if (m[2]) image(x, L.wa, cx + 2.9 * u, my - 2.25 * u, 2.4 * u); else bloc(x, cx + 3 * u, my - 2.1 * u, 2.2 * u, 2.2 * u, .55 * u, m[1] ? BLEU : '#C6CBD5');
@@ -372,7 +372,7 @@ var __EN = document.documentElement.lang === 'en';   /* textes en anglais sur le
 
   /* 01 bis — fiche client + conversation WhatsApp dans le CRM (version 2) */
   function ficheClient(x, X, Y, w, h, L){
-    fenetre(x, X, Y, w, h, { url: (__EN ? 'crm.your-company.com/customers' : 'crm.ton-entreprise.fr/clients') }, function(cx, cy, cw, ch, u){
+    fenetre(x, X, Y, w, h, { url: (__EN ? 'crm.your-company.com/customers' : 'crm.votre-entreprise.fr/clients') }, function(cx, cy, cw, ch, u){
       var lw = 40 * u; x.fillStyle = '#FFFFFF'; x.fillRect(cx, cy, lw, ch); ligne(x, cx + lw, cy, cx + lw, cy + ch, '#E6E8EE', .15 * u);
       var bw2 = T(x, (__EN ? 'Customers' : 'Clients'), cx + 3.5 * u, cy + 5 * u, 1.75 * u, 500, '#8A8F9C'); chevron(x, cx + 5 * u + bw2, cy + 4.4 * u, 1.2 * u, '#B0B5C0', .2 * u); T(x, 'Fleur et Sens', cx + 6.6 * u + bw2, cy + 5 * u, 1.75 * u, 600, '#3D4250');
       avatar(x, cx + 7.5 * u, cy + 13 * u, 4 * u, '#E1306C', 'FS');
@@ -553,10 +553,10 @@ var __EN = document.documentElement.lang === 'en';   /* textes en anglais sur le
 
   function igMobile(x, sx, sy, sw, sh, u, L){
     x.fillStyle = '#fff'; x.fillRect(sx, sy, sw, sh);
-    var top = sy + 13 * u; image(x, L.ig, sx + 5 * u, top + 1 * u, 7 * u); T(x, (__EN ? 'For you' : 'Pour toi'), sx + 14.5 * u, top + 6.3 * u, 4.6 * u, 700, NOIR);
+    var top = sy + 13 * u; image(x, L.ig, sx + 5 * u, top + 1 * u, 7 * u); T(x, (__EN ? 'For you' : 'Pour vous'), sx + 14.5 * u, top + 6.3 * u, 4.6 * u, 700, NOIR);
     coeur(x, sx + sw - 18 * u, top + 4.6 * u, 6.4 * u, NOIR, false, .6 * u); envoiIc(x, sx + sw - 7 * u, top + 4.6 * u, 6 * u, NOIR, .6 * u);
     var g = x.createLinearGradient(0, top + 12 * u, 0, top + 28 * u); g.addColorStop(0, '#C13584'); g.addColorStop(.5, '#F3772C'); g.addColorStop(1, '#FFD776');
-    [[(__EN ? 'your story' : 'ta story'), '#E9ECF1', '+'], ['pokea.lyon', '#C2410C', 'P'], ['atelierlou', '#9A3B2E', 'L'], ['lea.boulang', '#7B3FD3', 'BL'], ['studio.k', '#1FA855', 'SK']].forEach(function(s, k){ var cx = sx + 11 * u + k * 19.5 * u, cy = top + 20 * u;
+    [[(__EN ? 'your story' : 'votre story'), '#E9ECF1', '+'], ['pokea.lyon', '#C2410C', 'P'], ['atelierlou', '#9A3B2E', 'L'], ['lea.boulang', '#7B3FD3', 'BL'], ['studio.k', '#1FA855', 'SK']].forEach(function(s, k){ var cx = sx + 11 * u + k * 19.5 * u, cy = top + 20 * u;
       if (k){ x.fillStyle = g; x.beginPath(); x.arc(cx, cy, 7.6 * u, 0, PI2); x.fill(); rond(x, cx, cy, 6.9 * u, '#fff'); avatar(x, cx, cy, 6.2 * u, s[1], s[2]); }
       else { rond(x, cx, cy, 7 * u, s[1]); T(x, '+', cx, cy + 2.4 * u, 7 * u, 400, '#5B6170', { a: 'center' }); }
       T(x, s[0], cx, cy + 12.2 * u, 2.8 * u, 400, '#262626', { a: 'center', max: 17 * u }); });
@@ -618,7 +618,7 @@ var __EN = document.documentElement.lang === 'en';   /* textes en anglais sur le
       x.save(); x.globalAlpha = .05; for (var q = 0; q < 60; q++){ rond(x, cx + ((q * 73) % 100) / 100 * cw, cy + 10 * u + ((q * 37) % 100) / 100 * (ch - 10 * u), .5 * u, '#6B5B45'); } x.restore();
       x.fillStyle = '#F0F2F5'; x.fillRect(cx, cy, cw, 10 * u); ligne(x, cx, cy + 10 * u, cx + cw, cy + 10 * u, '#E1E3E6', .12 * u);
       rond(x, cx + 6 * u, cy + 5 * u, 3.4 * u, BLEU); T(x, 'club.', cx + 6 * u, cy + 5.8 * u, 2.1 * u, 800, '#fff', { a: 'center', f: TITRE });
-      T(x, 'Club Business, IA & SEO', cx + 11.5 * u, cy + 4.6 * u, 2.6 * u, 700, '#111B21'); T(x, 'Sarah, Karim, Inès, toi', cx + 11.5 * u, cy + 7.7 * u, 1.9 * u, 400, '#667781');
+      T(x, 'Club Business, IA & SEO', cx + 11.5 * u, cy + 4.6 * u, 2.6 * u, 700, '#111B21'); T(x, 'Sarah, Karim, Inès, vous', cx + 11.5 * u, cy + 7.7 * u, 1.9 * u, 400, '#667781');
       image(x, L.wa, cx + cw - 7 * u, cy + 2.6 * u, 4.6 * u);
       var y = cy + 13 * u; pastilleCentre(x, 'Exemple', cx + cw / 2, y, 1.8 * u, '#5B6170', 'rgba(255,255,255,.92)'); y += 6 * u;
       function bulle(nom, cNom, t, sortant, heure){ var maxW = cw * .72, L2 = coupe(x, t, maxW - 5 * u, 2.3 * u, 400), haut = nom ? 3 * u : 0,
@@ -637,15 +637,15 @@ var __EN = document.documentElement.lang === 'en';   /* textes en anglais sur le
 
   var S = [
     { n: '01', t1: (__EN ? 'Custom' : 'Logiciels'), t2: (__EN ? 'software' : 'sur mesure'), sous: (__EN ? 'CRM, apps, portals, AI' : 'CRM, applis, portails, IA'), logos: ['wa'],
-      phrase: (__EN ? 'Your tool, built around the way you work.' : 'Ton outil, pensé pour ta façon de bosser.'), liste: [(__EN ? 'CRM and quotes' : 'CRM et devis'), (__EN ? 'Business apps' : 'Applis métier'), (__EN ? 'Client portals' : 'Portails clients'), (__EN ? 'WhatsApp messages' : 'Messages WhatsApp')] },
+      phrase: (__EN ? 'Your tool, built around the way you work.' : 'Votre outil, pensé pour votre façon de bosser.'), liste: [(__EN ? 'CRM and quotes' : 'CRM et devis'), (__EN ? 'Business apps' : 'Applis métier'), (__EN ? 'Client portals' : 'Portails clients'), (__EN ? 'WhatsApp messages' : 'Messages WhatsApp')] },
     { n: '02', t1: (__EN ? 'Ads' : 'Gestion'), t2: (__EN ? 'management' : 'des pubs'), sous: (__EN ? 'Facebook and Instagram' : 'Facebook et Instagram'), logos: ['meta', 'fb', 'ig'],
-      phrase: (__EN ? 'Your ads run, you get the leads.' : 'Tes pubs tournent, toi tu reçois les contacts.'), liste: ['Facebook', 'Instagram', (__EN ? 'Images and videos' : 'Visuels et vidéos'), (__EN ? 'Lead tracking' : 'Suivi des contacts')] },
+      phrase: (__EN ? 'Your ads run, you get the leads.' : 'Vos pubs tournent, vous recevez les contacts.'), liste: ['Facebook', 'Instagram', (__EN ? 'Images and videos' : 'Visuels et vidéos'), (__EN ? 'Lead tracking' : 'Suivi des contacts')] },
     { n: '03', t1: (__EN ? 'Websites' : 'Sites internet'), t2: (__EN ? 'and SEO' : 'et SEO'), sous: (__EN ? 'Fast, and found on Google' : 'Rapides et trouvés sur Google'), logos: ['google'],
-      phrase: (__EN ? 'A fast site your customers can find.' : 'Un site rapide, que tes clients trouvent.'), liste: [(__EN ? 'Showcase site' : 'Site vitrine'), (__EN ? 'Online booking' : 'Prise de rendez-vous'), (__EN ? 'Google and AI' : 'Google et IA'), (__EN ? 'Hosting' : 'Hébergement')] },
+      phrase: (__EN ? 'A fast site your customers can find.' : 'Un site rapide, que vos clients trouvent.'), liste: [(__EN ? 'Showcase site' : 'Site vitrine'), (__EN ? 'Online booking' : 'Prise de rendez-vous'), (__EN ? 'Google and AI' : 'Google et IA'), (__EN ? 'Hosting' : 'Hébergement')] },
     { n: '04', t1: (__EN ? 'Vizor and' : 'Vizor et'), t2: 'AudioVizor', sous: (__EN ? 'Our software for opticians and audiologists' : 'Nos logiciels pour opticiens et audios'), logos: [],
       phrase: (__EN ? 'Insurance payments tracked, no spreadsheets.' : 'Le tiers payant suivi, sans tableau Excel.'), liste: [(__EN ? 'Insurer tracking' : 'Suivi mutuelle'), (__EN ? 'Patient balance' : 'Reste à charge'), (__EN ? 'Auto reminders' : 'Relances auto'), (__EN ? 'Opticians & audiologists' : 'Opticiens et audios')] },
     { n: '05', t1: (__EN ? 'Community' : 'Communauté'), t2: 'le Club', sous: 'Groupe WhatsApp gratuit, entre entrepreneurs', logos: ['wa'],
-      phrase: 'Entre entrepreneurs, on s’entraide.', liste: ['Tes questions', 'Un avis sur ton site', 'Skills et outils', 'Gratuit'] }
+      phrase: 'Entre entrepreneurs, on s’entraide.', liste: ['Vos questions', 'Un avis sur votre site', 'Skills et outils', 'Gratuit'] }
   ];
 
   /* le support de carte : ombre + coins arrondis + découpe */
@@ -732,7 +732,7 @@ var __EN = document.documentElement.lang === 'en';   /* textes en anglais sur le
     var nt = [
       { icone: iconeImg(x, L.wa), titre: 'Inès · Fleur et Sens', texte: (__EN ? 'Confirmed for 14 June, thank you!' : 'C’est validé pour le 14 juin, merci !') },
       { icone: iconeImg(x, L.meta), titre: (__EN ? 'New lead · Meta form' : 'Nouveau prospect · formulaire Meta'), texte: (__EN ? 'Karim B. wants a quote for his bathroom.' : 'Karim B. veut un devis pour sa salle de bain.') },
-      { icone: iconeLettre(x, 'R', '#5A3418'), titre: (__EN ? 'New quote request' : 'Nouvelle demande de devis'), texte: (__EN ? 'Via your site: a custom kitchen in Villeurbanne.' : 'Via ton site : une cuisine sur mesure à Villeurbanne.') },
+      { icone: iconeLettre(x, 'R', '#5A3418'), titre: (__EN ? 'New quote request' : 'Nouvelle demande de devis'), texte: (__EN ? 'Via your site: a custom kitchen in Villeurbanne.' : 'Via votre site : une cuisine sur mesure à Villeurbanne.') },
       { icone: iconeVizor(x), titre: (__EN ? 'Patient balance paid' : 'Reste à charge réglé'), texte: (__EN ? 'Paul Lacroix paid €85.00 for his sunglasses.' : 'Paul Lacroix a réglé ses 85,00 € de solaires.') },
       { icone: iconeImg(x, L.wa), titre: 'Club Business, IA & SEO', texte: 'Sarah : « Votre avis sur mon site ? »' } ][i];
     notif(x, X + W * .17, ny, W * .72, nt);

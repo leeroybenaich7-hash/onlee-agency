@@ -95,6 +95,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://onlee.fr/tarifs/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://onlee.fr/realisations/jofre-tapis/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://onlee.fr/realisations/jofre-tapis/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://onlee.fr/realisations/jofre-tapis/"/>

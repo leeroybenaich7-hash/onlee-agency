@@ -34,13 +34,13 @@ var __EN = document.documentElement.lang === 'en';   /* textes en anglais sur le
     gerer: "Manage cookies"
   } : {
     titre: "Un cookie dans la boîte ?",
-    texte: "Avec ton accord, Microsoft Clarity mesure comment le site est parcouru (clics, défilement) pour qu’on l’améliore. Sans ton accord, rien n’est chargé.",
+    texte: "Avec votre accord, Microsoft Clarity mesure comment le site est parcouru (clics, défilement) pour qu’on l’améliore. Sans votre accord, rien n’est chargé.",
     plus: "En savoir plus", lien: "/mentions-legales/#cookies",
     non: "Refuser", oui: "Accepter", toutNon: "Tout refuser", toutOui: "Tout accepter", enreg: "Enregistrer mes choix",
     perso: "Personnaliser", masquer: "Masquer les réglages", fermer: "Refuser et fermer",
     merci: "Miam. Merci !", boude: "D’accord. Elle boude un peu.",
     reglages: "Réglages des cookies",
-    nec: "Nécessaires", necTxt: "Mémoriser ton choix de cookies pendant 6 mois. La fréquentation est comptée sans cookie.", toujours: "Toujours actifs",
+    nec: "Nécessaires", necTxt: "Mémoriser votre choix de cookies pendant 6 mois. La fréquentation est comptée sans cookie.", toujours: "Toujours actifs",
     mes: "Mesure d’audience", mesTxt: "Microsoft Clarity : comment le site est parcouru (clics, défilement). Textes saisis masqués. Désactivée par défaut.",
     gerer: "Gérer les cookies"
   };
@@ -537,7 +537,7 @@ var __EN = document.documentElement.lang === 'en';   /* textes en anglais sur le
 
   var X = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l9 9M11.5 2.5l-9 9"/></svg>';
   var CONTENU = '<div class="ci-notif"><img class="ci-avatar" src="/assets/leeroy-visage.webp" width="40" height="40" alt="">' +
-    '<div class="ci-txt"><h2 id="ci-titre">Rejoins le Club.</h2><p>Groupe WhatsApp gratuit</p></div>' +
+    '<div class="ci-txt"><h2 id="ci-titre">Rejoignez le Club.</h2><p>Groupe WhatsApp gratuit</p></div>' +
     '<a class="ci-btn" href="' + LIEN + '" data-ci="rejoindre" aria-label="Rejoindre le Club sur WhatsApp">Rejoindre</a>' +
     '<button type="button" class="ci-x" data-ci="fermer" aria-label="Fermer l’invitation">' + X + '</button></div>';
 

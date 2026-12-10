@@ -289,7 +289,7 @@
 .champ b{display:block;font-size:13px;color:#0E0F13;font-weight:600}
 .envoi{display:block;margin-top:9px;height:34px;line-height:34px;text-align:center;border-radius:10px;background:#0866FF;color:#fff;font-size:13px;font-weight:600;transition:background .3s}
 .mw-form.envoye .envoi{background:#25D366}
-.mw-form.envoye .envoi{font-size:0}.mw-form.envoye .envoi::after{content:"Reçu sur ton WhatsApp ✓";font-size:13px}
+.mw-form.envoye .envoi{font-size:0}.mw-form.envoye .envoi::after{content:"Reçu sur votre WhatsApp ✓";font-size:13px}
 /* puces de choix */
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
 .chip{padding:6px 11px;border-radius:999px;background:#F4F6F9;font-size:12.5px;font-weight:600;color:#0E0F13;transition:background .25s,color .25s}
