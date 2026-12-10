@@ -6,6 +6,9 @@
 <title>Tarifs · onlee</title>
 <meta name="description" content="Nos prix : à partir de 2 500 € pour un site, 500 € par mois pour les pubs ou le référencement. Avant de commencer, vous recevez un devis écrit, avec un prix fixe.">
 <link rel="canonical" href="https://onlee.fr/tarifs/">
+<link rel="alternate" hreflang="fr" href="https://onlee.fr/tarifs/">
+<link rel="alternate" hreflang="en" href="https://onlee.fr/en/pricing/">
+<link rel="alternate" hreflang="x-default" href="https://onlee.fr/tarifs/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:site_name" content="onlee">
@@ -17,6 +20,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tarifs · onlee">
 <meta name="twitter:description" content="Nos prix : à partir de 2 500 € pour un site, 500 € par mois pour les pubs ou le référencement. Avant de commencer, vous recevez un devis écrit, avec un prix fixe.">
@@ -676,6 +680,232 @@ main{padding-top:88px}
 .g3 .tc-w{height:230px}
 .w-ig{transform:translateX(-24%)}
 .w-notif.bas{top:auto;bottom:26px;right:12px}
+
+/* Tarifs — 3 mises en page à choisir (10/12/2026). Le contenu est le même ; seule la disposition change.
+   Commun aux 3 : liste « ce qui est compris » en colonne alignée (plus de pastilles en vrac), prix en euros devant en anglais. */
+.tc-prix b span.av{margin:0 .06em 0 0;background:none!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
+.tc-inc{display:grid;gap:9px;margin:18px 0 0}
+.tc-inc li{display:flex;align-items:flex-start;gap:10px;background:none;border-radius:0;padding:0;font-size:14.5px;font-weight:500;line-height:1.4}
+.tc-inc li::before{flex:none;width:18px;height:18px;margin-top:1px;border:0;border-radius:50%;transform:none;
+  background:#E7F0FF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230055FF' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat}
+.tc-mis .tc-inc li{background:none;color:#fff}
+.tc-mis .tc-inc li::before{background-color:rgba(110,160,255,.18);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236EA0FF' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E")}
+
+/* ---------- Version 1 : cartes, plus nettes ---------- */
+.tf-v1 .tc-w{height:200px}
+.tf-v1 .g3 .tc-w{height:210px}
+.tf-v1 .g2 .tc-inc{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+
+/* ---------- Version 2 : compacte, toutes les offres côte à côte ---------- */
+.tf-v2 .tf-grille{gap:14px}
+.tf-v2 .tc{border-radius:24px;padding:8px}
+.tf-v2 .tc-w,.tf-v2 .g3 .tc-w{height:170px;border-radius:17px}
+.tf-v2 .tc-w > *{zoom:.74}
+.tf-v2 .tc-c{padding:20px 14px 10px}
+.tf-v2 .tc-tete h3{font-size:19px}
+.tf-v2 .tc-tag{display:none}
+.tf-v2 .tc-prix,.tf-v2 .g3 .tc-prix{margin-top:14px;padding-top:14px}
+.tf-v2 .tc-prix b,.tf-v2 .g3 .tc-prix b{font-size:clamp(40px,3.4vw,50px)}
+.tf-v2 .tc-desc{font-size:14.5px;min-height:3em}
+.tf-v2 .tc-inc{gap:8px}
+.tf-v2 .tc-inc li{font-size:13.5px}
+.tf-v2 .tc-btn{height:44px}
+@media(min-width:1180px){.tf-v2 .tf-grille.g2{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:761px) and (max-width:1179px){.tf-v2 .tf-grille.g2,.tf-v2 .tf-grille.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  /* sur téléphone : on fait glisser les cartes de côté, la page est 2 fois plus courte */
+  .tf-v2 .tf-grille.g2,.tf-v2 .tf-grille.g3{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1 * var(--marge, 20px));padding:4px var(--marge, 20px) 16px;scrollbar-width:none}
+  .tf-v2 .tf-grille::-webkit-scrollbar{display:none}
+  .tf-v2 .tc{flex:0 0 84%;scroll-snap-align:center}
+  .tf-v2 .tf-entete p::after{content:" →";color:var(--bleu);font-weight:600}
+}
+
+/* ---------- Version 3 : en liste, une offre par ligne ---------- */
+@media(min-width:900px){
+  .tf-v3 .tf-grille.g2,.tf-v3 .tf-grille.g3{grid-template-columns:minmax(0,1fr);gap:14px}
+  .tf-v3 .tc{flex-direction:row;align-items:stretch;padding:10px;border-radius:26px}
+  .tf-v3 .tc:hover{transform:translateY(-3px)}
+  .tf-v3 .tc-w,.tf-v3 .g3 .tc-w{flex:0 0 300px;height:auto;min-height:230px}
+  .tf-v3 .tc-c{display:grid;grid-template-columns:minmax(0,1fr) 250px;grid-template-areas:"tete prix" "desc prix" "inc pied";grid-template-rows:auto auto 1fr;column-gap:40px;padding:22px 22px 18px 32px}
+  .tf-v3 .tc-tete{grid-area:tete;justify-content:flex-start}
+  .tf-v3 .tc-desc{grid-area:desc;margin-top:8px}
+  .tf-v3 .tc-inc{grid-area:inc;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;align-content:start}
+  .tf-v3 .tc-prix{grid-area:prix;margin:0;padding:0 0 0 30px;border-top:0;border-left:1px solid var(--filet);align-content:flex-start}
+  .tf-v3 .tc-mis .tc-prix{border-left-color:rgba(255,255,255,.14)}
+  .tf-v3 .tc-pied{grid-area:pied;padding:18px 0 0 30px;border-left:1px solid var(--filet);margin-top:0;justify-content:flex-end}
+  .tf-v3 .tc-mis .tc-pied{border-left-color:rgba(255,255,255,.14)}
+  .tf-v3 .tc-prix b,.tf-v3 .g3 .tc-prix b{font-size:clamp(46px,4vw,60px)}
+}
+
+/* Visuels des cartes, version poussée (10/12/2026) : une teinte par service, animations douces et lentes. */
+.tc-w{--fond:#F3F5F8}
+.tc-w.v-site{background:radial-gradient(120% 90% at 0% 0%,#DCE7FF 0%,rgba(220,231,255,0) 60%),linear-gradient(160deg,#EEF3FF,#F7F9FF)}
+.tc-w.v-shop{background:radial-gradient(110% 90% at 100% 0%,#FFE3CC 0%,rgba(255,227,204,0) 60%),linear-gradient(160deg,#FFF5EC,#FFFAF5)}
+.tc-w.v-b2b{background:radial-gradient(110% 90% at 0% 100%,#DDE6F2 0%,rgba(221,230,242,0) 60%),linear-gradient(160deg,#EFF3F8,#F8FAFC)}
+.tc-w.v-app{background:radial-gradient(110% 90% at 100% 100%,#E2DEFF 0%,rgba(226,222,255,0) 60%),linear-gradient(160deg,#F1F0FF,#F9F8FF)}
+.tc-w.v-seo{background:radial-gradient(110% 90% at 0% 0%,#DFF3E4 0%,rgba(223,243,228,0) 55%),radial-gradient(90% 80% at 100% 100%,#E3ECFF 0%,rgba(227,236,255,0) 60%),#F8FAFB}
+.tc-w.v-maint{background:radial-gradient(110% 90% at 100% 0%,#D9F2E2 0%,rgba(217,242,226,0) 60%),linear-gradient(160deg,#EFF8F2,#F8FCF9)}
+.tc-mis .tc-w.v-pub{background:radial-gradient(90% 80% at 0% 100%,rgba(221,42,123,.35) 0%,rgba(221,42,123,0) 60%),radial-gradient(90% 80% at 100% 0%,rgba(0,85,255,.4) 0%,rgba(0,85,255,0) 60%),#16181F}
+.tc-w svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tc-w .ok svg{width:11px;height:11px;stroke-width:3.4}
+.carte-ombre,.vs-nav,.vb-prod,.vp,.va,.vg,.vm{box-shadow:0 0 0 .5px rgba(0,0,0,.07),0 2px 4px rgba(14,15,19,.04),0 22px 40px -20px rgba(14,15,19,.42)}
+
+/* 1. site vitrine : la page défile, le curseur clique */
+.vs-nav{position:relative;width:74%;background:#fff;border-radius:12px;overflow:hidden;transform:translateX(-9%)}
+.vs-barre{display:flex;align-items:center;gap:4px;height:22px;padding:0 9px;background:#F1F2F4}
+.vs-barre i{width:6px;height:6px;border-radius:50%;background:#D3D5DA}
+.vs-barre span{margin:0 auto;display:flex;align-items:center;gap:4px;height:14px;padding:0 10px;border-radius:5px;background:#fff;font-size:8.5px;color:#6b6f76}
+.vs-cad{width:6px;height:7px;border-radius:2px;border:1.3px solid #31A24C;border-top-width:2.2px}
+.vs-page{height:150px;overflow:hidden}
+.vs-defile{padding:9px 12px;animation:vs-def 9s var(--courbe) infinite}
+@keyframes vs-def{0%,30%{transform:none}45%,75%{transform:translateY(-62px)}90%,100%{transform:none}}
+.vs-menu{display:flex;align-items:center;gap:7px;margin-bottom:12px}
+.vs-menu b{width:28px;height:8px;border-radius:3px;background:#1c1e21;margin-right:auto}
+.vs-menu span{width:18px;height:4px;border-radius:2px;background:#DADCE0}
+.vs-menu u{text-decoration:none;font-size:7.5px;font-weight:700;color:#fff;background:var(--bleu);border-radius:6px;padding:3px 7px}
+.vs-hero{display:grid;gap:5px;width:64%;margin-bottom:10px}
+.vs-hero strong{font-family:var(--titre);font-size:16px;font-weight:700;letter-spacing:-.035em;line-height:1;color:#1c1e21;margin-bottom:3px}
+.vs-hero u{display:block;width:50px;height:13px;border-radius:7px;background:var(--bleu);margin-top:4px}
+.vs-photos{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px;margin-bottom:10px}
+.vs-photos i,.vs-tel-in i{display:block;height:52px;border-radius:8px}
+.p1{background:linear-gradient(135deg,#FFB86B,#FF6B6B 60%,#C850C0)}
+.p2{background:linear-gradient(135deg,#7FB2FF,#4158D0)}
+.p3{background:linear-gradient(135deg,#8BD3A8,#2F9E6E)}
+.vs-curseur{position:absolute;left:30%;top:80%;width:14px;height:14px;background:#0E0F13;clip-path:polygon(0 0,0 100%,30% 72%,52% 100%,66% 92%,44% 64%,82% 64%);animation:vs-cur 9s var(--courbe) infinite}
+@keyframes vs-cur{0%,10%{transform:translate(0,0)}25%{transform:translate(70px,-90px)}28%{transform:translate(70px,-90px) scale(.82)}31%,55%{transform:translate(70px,-90px)}75%,100%{transform:translate(0,0)}}
+.vs-tel{position:absolute;right:8%;bottom:-16px;width:78px;height:152px;border-radius:17px;background:#0E0F13;padding:4px;box-shadow:0 22px 34px -14px rgba(14,15,19,.55)}
+.vs-tel-in{height:100%;border-radius:13px;background:#fff;padding:13px 7px;display:grid;align-content:start;gap:6px}
+.vs-tel-in b{width:20px;height:6px;border-radius:3px;background:#1c1e21}
+.vs-tel-in strong{font-family:var(--titre);font-size:10px;font-weight:700;letter-spacing:-.03em;line-height:1.02;color:#1c1e21}
+.vs-tel-in u{display:block;width:36px;height:10px;border-radius:5px;background:var(--bleu)}
+.vs-tel-in i{height:46px}
+
+/* 2. boutique : le bouton s'ajoute au panier, la commande tombe */
+.vb-prod{position:relative;width:72%;display:grid;grid-template-columns:44% 1fr;gap:13px;background:#fff;border-radius:14px;padding:10px}
+.vb-img{position:relative;border-radius:10px;min-height:126px;background:radial-gradient(80% 70% at 50% 85%,#F2D9C2 0%,rgba(242,217,194,0) 70%),linear-gradient(160deg,#FBF1E7,#EFDCCB);display:grid;place-items:center;overflow:hidden}
+.vb-flacon{position:relative;width:38px;height:62px;border-radius:9px 9px 11px 11px;background:linear-gradient(100deg,#C9A27E,#E7CDAF 45%,#B98D66);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 12px 16px -8px rgba(120,80,40,.55);margin-top:12px;animation:vb-fl 6s ease-in-out infinite}
+.vb-flacon::before{content:"";position:absolute;left:50%;top:-14px;width:16px;height:14px;transform:translateX(-50%);border-radius:3px 3px 0 0;background:#2B2520}
+.vb-flacon i{position:absolute;left:7px;right:7px;top:22px;height:16px;border-radius:3px;background:rgba(255,255,255,.75)}
+@keyframes vb-fl{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+.vb-c{display:grid;align-content:start;gap:6px;padding-top:6px}
+.vb-c em.l1{height:8px;background:#1c1e21;width:80%}
+.vb-coul{display:flex;gap:6px;margin-top:8px}
+.vb-coul i{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff,0 0 0 3px transparent}
+.vb-coul i.on{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #1c1e21}
+.vb-btn,.vp-btn{position:relative;display:grid;margin-top:10px;height:26px;border-radius:8px;background:#1c1e21;color:#fff;font-size:9.5px;font-weight:600;overflow:hidden}
+.vb-btn b,.vp-btn b{grid-area:1/1;display:flex;align-items:center;justify-content:center;gap:4px;font-weight:600;transition:none}
+.vb-btn b:first-child,.vp-btn b:first-child{animation:bt-a 6s var(--courbe) infinite}
+.vb-btn b.ok,.vp-btn b.ok{background:#1E9E4A;animation:bt-b 6s var(--courbe) infinite}
+@keyframes bt-a{0%,40%{transform:none;opacity:1}46%,88%{transform:translateY(-100%);opacity:0}94%,100%{transform:none;opacity:1}}
+@keyframes bt-b{0%,40%{transform:translateY(100%)}46%,88%{transform:none}94%,100%{transform:translateY(100%)}}
+.vb-sac{position:absolute;right:10px;top:10px;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:#F4F5F7;color:#1c1e21}
+.vb-sac svg{width:14px;height:14px;stroke-width:2}
+.vb-sac em{position:absolute;right:-5px;top:-5px;min-width:15px;height:15px;border-radius:8px;background:#FF3B30;color:#fff;font-style:normal;font-size:8.5px;font-weight:700;display:grid;place-items:center;animation:sac 6s var(--courbe) infinite}
+@keyframes sac{0%,44%{transform:scale(0)}50%{transform:scale(1.25)}54%,88%{transform:scale(1)}94%,100%{transform:scale(0)}}
+.v-shop .w-notif{top:14px;right:12px;animation:w-pop2 6s var(--courbe) infinite}
+@keyframes w-pop2{0%,52%{opacity:0;transform:translateY(-8px) scale(.96)}60%,88%{opacity:1;transform:none}96%,100%{opacity:0;transform:translateY(-8px) scale(.96)}}
+
+/* 3. B2B : les quantités changent, la commande part */
+.vp{width:74%;background:#fff;border-radius:14px;padding:12px 13px 13px}
+.vp-t{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;margin-bottom:5px}
+.vp-t span{font-size:9.5px;font-weight:600;color:var(--bleu);background:#E7F0FF;border-radius:5px;padding:2px 7px}
+.vp-l{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:9px;padding:6px 0;border-top:.5px solid rgba(0,0,0,.08)}
+.vp-l > i{width:24px;height:24px;border-radius:7px;background:linear-gradient(150deg,#fff -40%,var(--c))}
+.vp-l b{font-size:10.5px;font-weight:600;color:#1c1e21}
+.vp-q{display:flex;align-items:center;gap:6px;font-size:10px;color:#8a8d93;background:#F4F5F7;border-radius:6px;padding:2px 7px}
+.vp-q em{font-style:normal;font-weight:700;color:#1c1e21;min-width:14px;text-align:center}
+.vp-anim{display:inline-grid!important;overflow:hidden}.vp-anim i{grid-area:1/1;font-style:normal;animation:vp-a 6s var(--courbe) infinite}.vp-anim i+i{animation-name:vp-b}
+@keyframes vp-a{0%,22%{transform:none;opacity:1}30%,88%{transform:translateY(-100%);opacity:0}96%,100%{transform:none;opacity:1}}
+@keyframes vp-b{0%,22%{transform:translateY(100%);opacity:0}30%,88%{transform:none;opacity:1}96%,100%{transform:translateY(100%);opacity:0}}
+.vp-btn{background:var(--bleu);margin-top:9px}
+
+/* 4. logiciel : les barres montent */
+.va{width:80%;height:164px;display:grid;grid-template-columns:38px 1fr;background:#fff;border-radius:14px;overflow:hidden}
+.va-side{background:#1c1e21;display:grid;align-content:start;justify-items:center;gap:10px;padding:12px 0}
+.va-side b{width:16px;height:16px;border-radius:5px;background:linear-gradient(135deg,#6E8BFF,#4A3AFF);margin-bottom:6px}
+.va-side i{width:14px;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}
+.va-side i.on{background:#fff}
+.va-main{padding:10px 12px;display:grid;align-content:start;gap:8px}
+.va-t{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700}
+.va-av{display:flex}.va-av i{width:14px;height:14px;border-radius:50%;margin-left:-4px;box-shadow:0 0 0 1.5px #fff;background:linear-gradient(135deg,#FFB86B,#FF6B6B)}
+.va-av i:nth-child(2){background:linear-gradient(135deg,#7FB2FF,#4158D0)}.va-av i:nth-child(3){background:linear-gradient(135deg,#8BD3A8,#2F9E6E)}
+.va-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.va-kpi span{display:grid;gap:1px;border-radius:8px;padding:5px 7px;background:#F4F5F7;font-size:8px;font-weight:600;color:#65676B}
+.va-kpi b{font-size:13px;color:#1c1e21;font-variant-numeric:tabular-nums}
+.va-kpi .ok{background:#E3F4E7;color:#1E7C36}.va-kpi .cours{background:#E7F0FF;color:var(--bleu)}
+.va-graph small{display:block;font-size:8px;font-weight:600;color:#8a8d93;margin-bottom:4px}
+.va-graph div{display:flex;align-items:flex-end;gap:5px;height:42px}
+.va-graph i{flex:1;height:var(--h);border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,#6E8BFF,#B9C6FF);transform-origin:bottom;animation:va-b 6s var(--courbe) infinite;animation-delay:calc(var(--d) * 80ms)}
+.va-graph i:nth-child(6){background:linear-gradient(180deg,#4A3AFF,#8F86FF)}
+@keyframes va-b{0%{transform:scaleY(.15)}18%,85%{transform:scaleY(1)}100%{transform:scaleY(.15)}}
+
+/* 5. référencement : la recherche s'écrit, votre fiche apparaît */
+.vg{width:84%;background:#fff;border-radius:14px;padding:10px 12px 8px}
+.vg-barre{display:flex;align-items:center;gap:8px;height:26px;border-radius:13px;padding:0 10px;box-shadow:inset 0 0 0 1px #DFE1E5;margin-bottom:8px}
+.vg-logo{display:flex;font-weight:700;font-size:11.5px;letter-spacing:-.02em}.vg-logo i{font-style:normal}
+.vg-q{flex:1;overflow:hidden;font-size:10px;color:#202124;white-space:nowrap}
+.vg-q b{display:inline-block;font-weight:400;overflow:hidden;vertical-align:bottom;border-right:1.5px solid #4285F4;animation:vg-tape 7s steps(16) infinite,vg-cur .8s steps(1) infinite}
+@keyframes vg-tape{0%{max-width:0}30%,90%{max-width:12em}100%{max-width:0}}
+@keyframes vg-cur{50%{border-color:transparent}}
+.vg-carte{display:grid;grid-template-columns:62px 1fr;gap:9px;padding:7px;border-radius:10px;box-shadow:inset 0 0 0 1px #ECEDEF;animation:vg-app 7s var(--courbe) infinite}
+.vg-map{position:relative;border-radius:7px;background:linear-gradient(90deg,transparent 46%,#fff 46%,#fff 54%,transparent 54%),linear-gradient(0deg,transparent 40%,#fff 40%,#fff 48%,transparent 48%),linear-gradient(135deg,#DCEFD9,#CFE3F7)}
+.vg-pin{position:absolute;left:50%;top:44%;width:12px;height:12px;border-radius:50% 50% 50% 0;background:#EA4335;transform:translate(-50%,-50%) rotate(-45deg);box-shadow:0 3px 5px rgba(0,0,0,.25)}
+.vg-fiche{display:grid;gap:2px;font-size:9px;color:#4d5156}
+.vg-fiche b{font-size:10.5px;color:#1a0dab;font-weight:600}
+.vg-ouv{font-style:normal;color:#188038;font-weight:600}
+.vg-fiche span{display:flex;gap:5px;margin-top:3px}
+.vg-fiche u{text-decoration:none;font-size:8.5px;font-weight:600;color:#1a73e8;border-radius:9px;padding:2px 7px;box-shadow:inset 0 0 0 1px #DADCE0}
+.vg-res{display:grid;gap:3px;padding:7px 2px 2px;animation:vg-app 7s var(--courbe) infinite;animation-delay:.15s}
+.vg-res small{display:flex;align-items:center;gap:5px;font-size:8.5px;color:#4d5156}
+.vg-res b{font-size:11px;font-weight:500;color:#1a0dab}
+.vg-res em.l1{width:86%}
+@keyframes vg-app{0%,28%{opacity:0;transform:translateY(6px)}36%,90%{opacity:1;transform:none}100%{opacity:0;transform:translateY(6px)}}
+
+/* 6. pubs : barre de story, cœur */
+.w-ig{position:relative}
+.w-ig-prog{position:absolute;left:8px;right:8px;top:4px;height:2px;border-radius:2px;background:rgba(0,0,0,.08);overflow:hidden;z-index:2}
+.w-ig-prog i{display:block;height:100%;background:#0E0F13;transform-origin:left;animation:ig-p 8s linear infinite}
+@keyframes ig-p{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.w-ig-t{padding-top:11px}
+.w-coeur{position:absolute;left:50%;top:48%;width:34px;height:34px;margin:-17px 0 0 -17px;color:#fff;animation:coeur 8s var(--courbe) infinite;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.w-coeur svg{width:100%;height:100%;fill:#FF3B5C;stroke:none}
+@keyframes coeur{0%,40%{opacity:0;transform:scale(.4)}46%{opacity:1;transform:scale(1.15)}52%,60%{opacity:1;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.1) translateY(-10px)}}
+
+/* 7. maintenance : 30 jours en ligne, le point bat */
+.vm{width:80%;background:#fff;border-radius:14px;padding:11px 13px 6px}
+.vm-t{display:flex;align-items:center;gap:8px;font-size:12px}
+.vm-t small{margin-left:auto;font-size:9.5px;font-weight:600;color:#1E7C36;background:#E3F4E7;border-radius:5px;padding:2px 7px}
+.vm-pt{position:relative;width:9px;height:9px;border-radius:50%;background:#31A24C}
+.vm-pt::after{content:"";position:absolute;inset:0;border-radius:50%;background:#31A24C;animation:vm-p 2.4s ease-out infinite}
+@keyframes vm-p{from{transform:scale(1);opacity:.6}to{transform:scale(2.8);opacity:0}}
+.vm-barres{display:flex;gap:2px;height:20px;margin:9px 0 3px}
+.vm-barres i{flex:1;border-radius:2px;background:#34B45A;animation:vm-b 3s ease-in-out infinite;animation-delay:calc(var(--d) * 60ms)}
+@keyframes vm-b{0%,100%{opacity:1}50%{opacity:.55}}
+.vm-leg{font-size:8px;color:#8a8d93;margin-bottom:3px}
+.vm-l{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-top:.5px solid rgba(0,0,0,.08);font-size:10px}
+.vm-l span{color:#65676B}
+.vm-l b{display:flex;align-items:center;gap:4px;font-weight:600}
+.vm-l b svg{width:10px;height:10px;color:#31A24C;stroke-width:3.4}
+
+/* tailles par version */
+.tf-v2 .tc-w > *{zoom:.72}
+@media(max-width:760px){.vs-nav{width:78%}.vp,.vb-prod{width:80%}.vg,.va,.vm{width:86%}}
+@media(prefers-reduced-motion:reduce){.tc-w *,.tc-w *::before,.tc-w *::after{animation:none!important}.vb-btn b.ok,.vp-btn b.ok{transform:translateY(100%)}.vg-carte,.vg-res{opacity:1}.vg-q b{max-width:none}}
+
+/* corrections : la règle de base « .tc-w em » (traits gris) ne doit pas toucher ces textes */
+.tc-w .vp-q em,.tc-w .vg-ouv,.tc-w .vb-sac em{height:auto;width:auto;background-color:transparent;border-radius:0}
+.tc-w .vb-sac em{background:#FF3B30;border-radius:8px;height:15px}
+.vp-q em{display:inline-grid;line-height:1}
+.vp-anim i{display:block;line-height:1}
+.vg-fiche small{display:block;line-height:1.35}
+.tc-w .vg-ouv{display:inline}
+.vg-barre{width:100%;box-sizing:border-box}
+@keyframes vs-def{0%,30%{transform:none}45%,75%{transform:translateY(-44px)}90%,100%{transform:none}}
+.vg-carte,.vg-res{width:100%;box-sizing:border-box}
+.vp-anim i{width:auto;height:auto;background:none}
+.tf-v2 .g3 .tc-w{height:200px}
+.tf-v2 .g3 .tc-w > *{zoom:.9}
+@media(max-width:600px){.tf-v1 .g2 .tc-inc,.tf-v3 .tc-inc{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -721,14 +951,14 @@ main{padding-top:88px}
   <div class="onav-capsule">
     <a class="onav-logo" href="/" aria-label="onlee, accueil"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">onlee</span></a>
     <nav class="onav-liens" aria-label="Navigation principale">
-      <div class="onav-item"><a class="l ici" href="/#services">Services <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="onav-deroule"><div class="dr-grille"><a href="/logiciels/" style="--c:#0E0F13;--ic:#fff;--k:0"><span class="dr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7.5 13.5h4M7.5 16.5h7"/></svg></span><span class="dr-tx"><b>Logiciels sur mesure</b><small>Le logiciel qu’il manque à votre entreprise</small></span><svg class="fl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a href="/publicites/" style="--c:#0866FF;--ic:#fff;--k:1"><span class="dr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.2v3.6a1 1 0 0 0 1 1h2.2L12 18.5v-13L7.2 9.2H5a1 1 0 0 0-1 1z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.5 7.5 0 0 1 0 10.4"/></svg></span><span class="dr-tx"><b>Gestion des pubs</b><small>Campagnes Facebook et Instagram</small></span><svg class="fl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a href="/sites/" style="--c:#F9AB00;--ic:#0E0F13;--k:2"><span class="dr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3z"/></svg></span><span class="dr-tx"><b>Sites internet et SEO</b><small>Rapides, pensés pour Google et les IA</small></span><svg class="fl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a href="/vizor/?metier=opticien" style="--c:#4C3175;--ic:#fff;--k:3"><span class="dr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="M4 6.5l1.2 1.2L7.5 5.4M4 12l1.2 1.2 2.3-2.3M4 17.5l1.2 1.2 2.3-2.3"/></svg></span><span class="dr-tx"><b>Vizor et AudioVizor</b><small>Nos logiciels pour opticiens et audioprothésistes</small></span><svg class="fl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a href="/communaute/" style="--c:#0055FF;--ic:#fff;--k:4"><span class="dr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.8 14.2c2.3-.3 4.2 1.2 4.7 4.3"/></svg></span><span class="dr-tx"><b>Communauté</b><small>Le Club : groupe WhatsApp gratuit entre entrepreneurs</small></span><svg class="fl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div></div>
-      <a class="l" href="/realisations/">Réalisations</a><a class="l" href="/tarifs/">Tarifs</a>
+      <div class="onav-item"><a class="l" href="/#services">Services <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="onav-deroule"><div class="dr-grille"><a href="/logiciels/" style="--c:#0E0F13;--ic:#fff;--k:0"><span class="dr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7.5 13.5h4M7.5 16.5h7"/></svg></span><span class="dr-tx"><b>Logiciels sur mesure</b><small>Le logiciel qu’il manque à votre entreprise</small></span><svg class="fl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a href="/publicites/" style="--c:#0866FF;--ic:#fff;--k:1"><span class="dr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.2v3.6a1 1 0 0 0 1 1h2.2L12 18.5v-13L7.2 9.2H5a1 1 0 0 0-1 1z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.5 7.5 0 0 1 0 10.4"/></svg></span><span class="dr-tx"><b>Gestion des pubs</b><small>Campagnes Facebook et Instagram</small></span><svg class="fl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a href="/sites/" style="--c:#F9AB00;--ic:#0E0F13;--k:2"><span class="dr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3z"/></svg></span><span class="dr-tx"><b>Sites internet et SEO</b><small>Rapides, pensés pour Google et les IA</small></span><svg class="fl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a href="/vizor/?metier=opticien" style="--c:#4C3175;--ic:#fff;--k:3"><span class="dr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="M4 6.5l1.2 1.2L7.5 5.4M4 12l1.2 1.2 2.3-2.3M4 17.5l1.2 1.2 2.3-2.3"/></svg></span><span class="dr-tx"><b>Vizor et AudioVizor</b><small>Nos logiciels pour opticiens et audioprothésistes</small></span><svg class="fl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a href="/communaute/" style="--c:#0055FF;--ic:#fff;--k:4"><span class="dr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.8 14.2c2.3-.3 4.2 1.2 4.7 4.3"/></svg></span><span class="dr-tx"><b>Communauté</b><small>Le Club : groupe WhatsApp gratuit entre entrepreneurs</small></span><svg class="fl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div></div>
+      <a class="l" href="/realisations/">Réalisations</a><a class="l ici" href="/tarifs/">Tarifs</a>
       <a class="l" href="/#a-propos">À propos</a>
       <a class="l" href="/#faq">FAQ</a>
       <a class="l" href="/blog/">Conseils</a>
     </nav>
     <div class="onav-droite">
-      <span class="onav-langue"><a class="on" href="/tarifs/" hreflang="fr" lang="fr" aria-current="true">FR</a><a href="/en/" hreflang="en" lang="en">EN</a></span>
+      <span class="onav-langue"><a class="on" href="/tarifs/" hreflang="fr" lang="fr" aria-current="true">FR</a><a href="/en/pricing/" hreflang="en" lang="en">EN</a></span>
       <button type="button" class="onav-cta" data-cal-namespace="rdv30" data-cal-link="leeroy-benaich/30min" data-cal-config='{"layout":"month_view","theme":"light"}' data-onlee-express>Réserver un appel</button>
       <button type="button" class="onav-menu" aria-expanded="false" aria-controls="onav-panneau" aria-label="Ouvrir le menu"><i></i><i></i></button>
     </div>
@@ -741,11 +971,12 @@ main{padding-top:88px}
     <a class="grand" href="/#a-propos">À propos <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
     <a class="grand" href="/#faq">FAQ <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
     <a class="grand" href="/blog/">Conseils <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-    <div class="bas"><span class="onav-langue"><a class="on" href="/tarifs/" hreflang="fr" lang="fr">FR</a><a href="/en/" hreflang="en" lang="en">EN</a></span><button type="button" class="onav-cta" data-cal-namespace="rdv30" data-cal-link="leeroy-benaich/30min" data-cal-config='{"layout":"month_view","theme":"light"}' data-onlee-express>Réserver un appel</button></div>
+    <div class="bas"><span class="onav-langue"><a class="on" href="/tarifs/" hreflang="fr" lang="fr">FR</a><a href="/en/pricing/" hreflang="en" lang="en">EN</a></span><button type="button" class="onav-cta" data-cal-namespace="rdv30" data-cal-link="leeroy-benaich/30min" data-cal-config='{"layout":"month_view","theme":"light"}' data-onlee-express>Réserver un appel</button></div>
   </div>
 </header>
 
 <main>
+<div class="tf tf-v2">
 <!-- ============ TARIFS (grille validée par Leeroy le 09/12/2026) ============ -->
 <section class="tf-haut"><div class="wrap">
   <p class="tf-sur">Tarifs</p>
@@ -764,16 +995,18 @@ main{padding-top:88px}
 
     <!-- Site vitrine -->
     <article class="tc">
-      <div class="tc-w" aria-hidden="true">
-        <div class="w-nav">
-          <div class="w-barre"><i></i><i></i><i></i><span>onlee.fr</span></div>
-          <div class="w-page">
-            <div class="w-menu"><b class="w-logo"></b><span></span><span></span><span></span></div>
-            <div class="w-hero"><strong>Logiciels, sites<br>et publicités.</strong><em class="l3"></em><u></u></div>
-            <div class="w-img"></div>
-          </div>
+      <div class="tc-w v-site" aria-hidden="true">
+        <div class="vs-nav">
+          <div class="vs-barre"><i></i><i></i><i></i><span><b class="vs-cad"></b>votremarque.fr</span></div>
+          <div class="vs-page"><div class="vs-defile">
+            <div class="vs-menu"><b></b><span></span><span></span><span></span><u>Réserver</u></div>
+            <div class="vs-hero"><strong>Votre marque,<br>en ligne.</strong><em class="l1"></em><em class="l2"></em><u></u></div>
+            <div class="vs-photos"><i class="p1"></i><i class="p2"></i><i class="p3"></i></div>
+            <div class="vs-hero"><em class="l1"></em><em class="l3"></em></div>
+          </div></div>
+          <span class="vs-curseur"></span>
         </div>
-        <div class="w-tel"><div class="w-tel-in"><b class="w-logo"></b><strong>Logiciels,<br>sites et pubs.</strong><u></u><div class="w-img"></div></div></div>
+        <div class="vs-tel"><div class="vs-tel-in"><b></b><strong>Votre marque,<br>en ligne.</strong><u></u><i class="p1"></i></div></div>
       </div>
       <div class="tc-c">
         <div class="tc-tete"><h3>Site vitrine</h3><span class="tc-tag">Sur mesure</span></div>
@@ -786,12 +1019,13 @@ main{padding-top:88px}
 
     <!-- Boutique -->
     <article class="tc">
-      <div class="tc-w" aria-hidden="true">
-        <div class="w-prod">
-          <div class="w-prod-img"></div>
-          <div class="w-prod-c"><em class="l1"></em><em class="l2"></em>
-            <div class="w-tailles"><i class="on">S</i><i>M</i><i>L</i></div>
-            <span class="w-panier">Ajouter au panier</span></div>
+      <div class="tc-w v-shop" aria-hidden="true">
+        <div class="vb-prod">
+          <div class="vb-img"><span class="vb-flacon"><i></i></span></div>
+          <div class="vb-c"><em class="l1"></em><em class="l2"></em>
+            <div class="vb-coul"><i class="on" style="--c:#C9A27E"></i><i style="--c:#2E3A59"></i><i style="--c:#9DB8A0"></i></div>
+            <span class="vb-btn"><b>Ajouter au panier</b><b class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>Ajouté au panier</b></span></div>
+          <span class="vb-sac"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><em>1</em></span>
         </div>
         <div class="w-notif"><span class="w-pt"></span><div><b>Nouvelle commande</b><small>Paiement accepté</small></div></div>
       </div>
@@ -806,13 +1040,13 @@ main{padding-top:88px}
 
     <!-- Portail B2B -->
     <article class="tc">
-      <div class="tc-w" aria-hidden="true">
-        <div class="w-cmd">
-          <div class="w-cmd-t">Commande pro <span>Prix pro</span></div>
-          <div class="w-cmd-l"><i></i><em class="l1"></em><b>× 12</b></div>
-          <div class="w-cmd-l"><i></i><em class="l2"></em><b>× 4</b></div>
-          <div class="w-cmd-l"><i></i><em class="l3"></em><b>× 20</b></div>
-          <span class="w-cmd-btn">Envoyer la commande</span>
+      <div class="tc-w v-b2b" aria-hidden="true">
+        <div class="vp">
+          <div class="vp-t">Commande pro <span>Vos prix</span></div>
+          <div class="vp-l"><i style="--c:#FFB86B"></i><b>Référence A</b><span class="vp-q">− <em>12</em> +</span></div>
+          <div class="vp-l"><i style="--c:#7FB2FF"></i><b>Référence B</b><span class="vp-q">− <em>4</em> +</span></div>
+          <div class="vp-l"><i style="--c:#8BD3A8"></i><b>Référence C</b><span class="vp-q">− <em class="vp-anim"><i>6</i><i>9</i></em> +</span></div>
+          <span class="vp-btn"><b>Envoyer la commande</b><b class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>Commande envoyée</b></span>
         </div>
       </div>
       <div class="tc-c">
@@ -826,15 +1060,13 @@ main{padding-top:88px}
 
     <!-- Logiciel -->
     <article class="tc">
-      <div class="tc-w" aria-hidden="true">
-        <div class="w-app">
-          <div class="w-side"><b></b><i class="on"></i><i></i><i></i><i></i></div>
-          <div class="w-main">
-            <div class="w-main-t">Aujourd’hui</div>
-            <div class="w-row"><em class="l1"></em><span class="ok">Fait</span></div>
-            <div class="w-row"><em class="l2"></em><span class="cours">En cours</span></div>
-            <div class="w-row"><em class="l3"></em><span>À faire</span></div>
-            <div class="w-row"><em class="l2"></em><span>À faire</span></div>
+      <div class="tc-w v-app" aria-hidden="true">
+        <div class="va">
+          <div class="va-side"><b></b><i class="on"></i><i></i><i></i><i></i></div>
+          <div class="va-main">
+            <div class="va-t">Aujourd’hui<span class="va-av"><i></i><i></i><i></i></span></div>
+            <div class="va-kpi"><span class="ok"><b>12</b>Fait</span><span class="cours"><b>4</b>En cours</span><span><b>3</b>À faire</span></div>
+            <div class="va-graph"><small>Cette semaine</small><div><i style="--h:42%;--d:0"></i><i style="--h:64%;--d:1"></i><i style="--h:50%;--d:2"></i><i style="--h:78%;--d:3"></i><i style="--h:58%;--d:4"></i><i style="--h:88%;--d:5"></i><i style="--h:70%;--d:6"></i></div></div>
           </div>
         </div>
       </div>
@@ -857,11 +1089,11 @@ main{padding-top:88px}
 
     <!-- Référencement -->
     <article class="tc">
-      <div class="tc-w" aria-hidden="true">
-        <div class="w-g">
-          <div class="w-g-barre"><span class="w-g-logo"><i>G</i></span><span class="w-g-q">votre métier dans votre ville</span><u></u></div>
-          <div class="w-g-res"><small><span class="w-favi"></span>onlee.fr</small><b>Logiciels sur mesure, pubs et sites internet · onlee</b><em class="l1"></em><em class="l2"></em></div>
-          <div class="w-g-res pale"><small></small><b></b><em class="l1"></em></div>
+      <div class="tc-w v-seo" aria-hidden="true">
+        <div class="vg">
+          <div class="vg-barre"><span class="vg-logo"><i style="color:#4285F4">G</i><i style="color:#EA4335">o</i><i style="color:#FBBC05">o</i><i style="color:#4285F4">g</i><i style="color:#34A853">l</i><i style="color:#EA4335">e</i></span><span class="vg-q"><b>opticien à lyon</b></span></div>
+          <div class="vg-carte"><div class="vg-map"><span class="vg-pin"></span></div><div class="vg-fiche"><b>Votre entreprise · votre ville</b><small><em class="vg-ouv">Ouvert</em> · Fiche Google</small><span><u>Itinéraire</u><u>Appeler</u></span></div></div>
+          <div class="vg-res"><small><span class="w-favi"></span>votremarque.fr</small><b>Votre entreprise · votre ville</b><em class="l1"></em></div>
         </div>
       </div>
       <div class="tc-c">
@@ -875,11 +1107,13 @@ main{padding-top:88px}
 
     <!-- Pubs -->
     <article class="tc tc-mis">
-      <div class="tc-w" aria-hidden="true">
+      <div class="tc-w v-pub" aria-hidden="true">
         <div class="w-ig">
+          <div class="w-ig-prog"><i></i></div>
           <div class="w-ig-t"><i class="w-ig-av"></i><div><b>onlee</b><small>Sponsorisé</small></div></div>
           <video class="w-ig-vid" src="/tarifs/medias/pub-onlee.mp4" poster="/tarifs/medias/pub-onlee.jpg" autoplay muted loop playsinline preload="metadata"></video>
           <span class="w-ig-btn">En savoir plus</span>
+          <span class="w-coeur"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
         </div>
         <div class="w-notif bas"><span class="w-pt bleu"></span><div><b>Nouvelle demande</b><small>Formulaire rempli</small></div></div>
       </div>
@@ -894,12 +1128,13 @@ main{padding-top:88px}
 
     <!-- Maintenance -->
     <article class="tc">
-      <div class="tc-w" aria-hidden="true">
-        <div class="w-etat">
-          <div class="w-etat-t"><span class="w-pt vert"></span><b>onlee.fr</b><small>En ligne</small></div>
-          <div class="w-etat-l"><span>Sauvegarde</span><b>Cette nuit</b></div>
-          <div class="w-etat-l"><span>Mises à jour</span><b>À jour</b></div>
-          <div class="w-etat-l"><span>Certificat HTTPS</span><b>Valide</b></div>
+      <div class="tc-w v-maint" aria-hidden="true">
+        <div class="vm">
+          <div class="vm-t"><span class="vm-pt"></span><b>votremarque.fr</b><small>En ligne</small></div>
+          <div class="vm-barres"><i style="--d:0"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:6"></i><i style="--d:7"></i><i style="--d:8"></i><i style="--d:9"></i><i style="--d:10"></i><i style="--d:11"></i><i style="--d:12"></i><i style="--d:13"></i><i style="--d:14"></i><i style="--d:15"></i><i style="--d:16"></i><i style="--d:17"></i><i style="--d:18"></i><i style="--d:19"></i><i style="--d:20"></i><i style="--d:21"></i><i style="--d:22"></i><i style="--d:23"></i><i style="--d:24"></i><i style="--d:25"></i><i style="--d:26"></i><i style="--d:27"></i><i style="--d:28"></i><i style="--d:29"></i></div><div class="vm-leg">30 derniers jours</div>
+          <div class="vm-l"><span>Sauvegarde</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>Cette nuit</b></div>
+          <div class="vm-l"><span>Mises à jour</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>À jour</b></div>
+          <div class="vm-l"><span>Certificat HTTPS</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>Valide</b></div>
         </div>
       </div>
       <div class="tc-c">
@@ -925,6 +1160,7 @@ main{padding-top:88px}
   <p class="tf-tva">Prix nets. TVA non applicable, art. 293 B du CGI.</p>
 </div></section>
 
+</div>
 <section class="final" id="rdv"><div class="wrap">
   <div class="bloc monte">
     <p class="sur"><i></i>30 minutes · en visio ou au téléphone</p>
