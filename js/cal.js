@@ -2,7 +2,7 @@
    Chargée seulement quand elle sert : survol d'un bouton, clic, ou 3 s après l'ouverture (la page s'affiche plus vite) ;
    la page de réservation est ensuite préchargée (4,5 s) pour que l'agenda s'ouvre vite au clic.
    Tous les boutons « Réserver un appel » du site portent :
-   data-cal-namespace="rdv30" data-cal-link="leeroy-benaich/30min" data-cal-config='{"layout":"month_view","theme":"light"}' data-onlee-express
+   data-cal-namespace="rdv30" data-cal-link="leeroy-benaich/audit-onlee" data-cal-config='{"layout":"month_view","theme":"light"}' data-onlee-express
    À charger AVANT /js/cta-express.js. */
 (function(){
   var calCharge = false;
@@ -25,7 +25,7 @@
   function precharger(){ if (prechargee) return; prechargee = true; chargerCal();
     /* 18/11 : type 'modal' = cal.com prépare l'agenda entier (créneaux compris) en arrière-plan ; au clic il s'affiche aussitôt.
        Sans type, seuls les fichiers étaient préchargés : l'agenda mettait ~15 s à apparaître. */
-    try { Cal.ns.rdv30('preload', { calLink: 'leeroy-benaich/30min', type: 'modal', options: { backgroundSlotsFetch: true } }); } catch (er) {} }
+    try { Cal.ns.rdv30('preload', { calLink: 'leeroy-benaich/audit-onlee', type: 'modal', options: { backgroundSlotsFetch: true } }); } catch (er) {} }
   document.addEventListener('touchstart', function(e){ if (e.target.closest && e.target.closest('[data-cal-link]')) precharger(); }, { passive: true, capture: true });
   document.addEventListener('pointerover', function(e){ if (e.target.closest && e.target.closest('[data-cal-link]')) precharger(); }, { passive: true });
   setTimeout(function(){ ('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(function(){ chargerCal(); setTimeout(function(){ window.__calPret = true; }, 2500); }); }, 3000);

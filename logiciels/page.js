@@ -48,7 +48,7 @@ var __EN = document.documentElement.lang === 'en';   /* textes en anglais sur le
   var doux = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mobile = window.matchMedia('(max-width: 900px)');
   var FLECHE_LIEN = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>';
-  var CAL = 'data-cal-namespace="rdv30" data-cal-link="leeroy-benaich/30min" data-cal-config=\'{"layout":"month_view","theme":"light"}\' data-onlee-express';
+  var CAL = 'data-cal-namespace="rdv30" data-cal-link="leeroy-benaich/audit-onlee" data-cal-config=\'{"layout":"month_view","theme":"light"}\' data-onlee-express';
 
   /* ---------- morceaux d'une carte projet ---------- */
   function notif(p) {

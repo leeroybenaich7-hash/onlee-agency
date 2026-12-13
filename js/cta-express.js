@@ -4,7 +4,7 @@ var __EN = document.documentElement.lang === 'en';   /* textes en anglais sur le
    Fichier autonome. À charger APRÈS le script d'intégration cal.com.
 
    Sur les boutons (déjà présents sur le site) :
-     data-cal-namespace="rdv30" data-cal-link="leeroy-benaich/30min" data-cal-config='{"layout":"month_view","theme":"light"}'
+     data-cal-namespace="rdv30" data-cal-link="leeroy-benaich/audit-onlee" data-cal-config='{"layout":"month_view","theme":"light"}'
      → c'est cal.com lui-même qui ouvre l'agenda, immédiatement (aucune attente ajoutée).
    À ajouter pour les micro-étapes dans le bouton :
      data-onlee-express
