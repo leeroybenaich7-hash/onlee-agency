@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cahier des charges simplifié : ton logiciel en une page</title>
-<meta name="description" content="Cahier des charges simplifié pour un logiciel sur mesure : les 7 rubriques d’une page, un exemple rempli et les questions à poser au développeur.">
+<title>Cahier des charges logiciel : exemple et version en une page</title>
+<meta name="description" content="Cahier des charges logiciel : ce qu’il contient, un exemple rempli et une version d’une page pour démarrer avec un développeur, sans écrire 40 pages.">
 <link rel="canonical" href="https://onlee.fr/blog/preparer-projet-logiciel/">
 <link rel="alternate" hreflang="fr" href="https://onlee.fr/blog/preparer-projet-logiciel/">
 <link rel="alternate" hreflang="x-default" href="https://onlee.fr/blog/preparer-projet-logiciel/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:site_name" content="onlee">
-<meta property="og:title" content="Cahier des charges simplifié : ton logiciel en une page">
-<meta property="og:description" content="Cahier des charges simplifié pour un logiciel sur mesure : les 7 rubriques d’une page, un exemple rempli et les questions à poser au développeur.">
+<meta property="og:title" content="Cahier des charges logiciel : exemple et version en une page">
+<meta property="og:description" content="Cahier des charges logiciel : ce qu’il contient, un exemple rempli et une version d’une page pour démarrer avec un développeur, sans écrire 40 pages.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://onlee.fr/blog/preparer-projet-logiciel/">
 <meta property="og:image" content="https://onlee.fr/assets/og-onlee.png">
@@ -20,8 +20,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Cahier des charges simplifié : ton logiciel en une page">
-<meta name="twitter:description" content="Cahier des charges simplifié pour un logiciel sur mesure : les 7 rubriques d’une page, un exemple rempli et les questions à poser au développeur.">
+<meta name="twitter:title" content="Cahier des charges logiciel : exemple et version en une page">
+<meta name="twitter:description" content="Cahier des charges logiciel : ce qu’il contient, un exemple rempli et une version d’une page pour démarrer avec un développeur, sans écrire 40 pages.">
 <meta name="twitter:image" content="https://onlee.fr/assets/og-onlee.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=2">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon.png?v=2">
@@ -62,8 +62,8 @@
   {
    "@type": "BlogPosting",
    "headline": "Préparer ton projet de logiciel en une page",
-   "description": "Cahier des charges simplifié pour un logiciel sur mesure : les 7 rubriques d’une page, un exemple rempli et les questions à poser au développeur.",
-   "keywords": "cahier des charges simplifié logiciel, préparer un projet de logiciel sur mesure, expression de besoin logiciel, cahier des charges logiciel sur mesure TPE, questions à poser à un développeur",
+   "description": "Cahier des charges logiciel : ce qu’il contient, un exemple rempli et une version d’une page pour démarrer avec un développeur, sans écrire 40 pages.",
+   "keywords": "cahier des charges logiciel, cahier des charges logiciel exemple, cahier des charges simplifié logiciel, préparer un projet de logiciel sur mesure, expression de besoin logiciel, questions à poser à un développeur",
    "datePublished": "2026-11-21",
    "dateModified": "2026-11-21",
    "inLanguage": "fr-FR",
@@ -248,6 +248,23 @@
   .guide .gw-feuille-tete{flex-direction:column;gap:2px}
 }
 
+/* tableau « cahier des charges classique » (14/12/2026) */
+.guide .gw-cdc-cadre{margin:18px 0 22px;overflow-x:auto}
+.guide .gw-cdc{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+.guide .gw-cdc th,.guide .gw-cdc td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(14,15,19,.08)}
+.guide .gw-cdc thead th{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--texte);border-bottom:1px solid rgba(14,15,19,.16)}
+.guide .gw-cdc tbody th{font-weight:600;color:var(--encre);width:24%}
+.guide .gw-cdc td:last-child{background:#F5F7FB}
+@media (max-width:640px){
+  .guide .gw-cdc thead{display:none}
+  .guide .gw-cdc,.guide .gw-cdc tbody,.guide .gw-cdc tr,.guide .gw-cdc th,.guide .gw-cdc td{display:block;width:auto}
+  .guide .gw-cdc tbody th{width:auto}
+  .guide .gw-cdc tr{padding:12px 0;border-bottom:1px solid rgba(14,15,19,.08)}
+  .guide .gw-cdc th,.guide .gw-cdc td{padding:2px 0;border:0}
+  .guide .gw-cdc td:last-child{margin-top:8px;padding:9px 12px;border-radius:10px}
+  .guide .gw-cdc td:last-child::before{content:"Exemple : ";font-weight:600;color:var(--encre)}
+}
+
 </style>
 <link rel="stylesheet" href="/css/cta-express.css" media="print" onload="this.media='all'">
 </head>
@@ -294,7 +311,7 @@
 </div>
 
 </div>
-  <nav class="g-sommaire" aria-label="Sommaire"><p>Au sommaire</p><ol><li><a href="#une-page">Pourquoi une page suffit pour commencer ?</a></li><li><a href="#contenu">Que mettre dans ta page ?</a></li><li><a href="#journee">Comment décrire ta façon de travailler sans jargon ?</a></li><li><a href="#utilisateurs">Qui va s’en servir, et sur quel écran ?</a></li><li><a href="#priorites">Indispensable ou plus tard : comment trier ?</a></li><li><a href="#documents">Quels documents joindre à ta page ?</a></li><li><a href="#budget">Faut-il donner un budget ?</a></li><li><a href="#questions">Quelles questions poser au développeur ?</a></li><li><a href="#pas-a-pas">Comment préparer ta page, étape par étape ?</a></li></ol></nav>
+  <nav class="g-sommaire" aria-label="Sommaire"><p>Au sommaire</p><ol><li><a href="#une-page">Pourquoi une page suffit pour commencer ?</a></li><li><a href="#cahier-classique">Que contient un cahier des charges logiciel classique ?</a></li><li><a href="#contenu">Que mettre dans ta page ?</a></li><li><a href="#journee">Comment décrire ta façon de travailler sans jargon ?</a></li><li><a href="#utilisateurs">Qui va s’en servir, et sur quel écran ?</a></li><li><a href="#priorites">Indispensable ou plus tard : comment trier ?</a></li><li><a href="#documents">Quels documents joindre à ta page ?</a></li><li><a href="#budget">Faut-il donner un budget ?</a></li><li><a href="#questions">Quelles questions poser au développeur ?</a></li><li><a href="#pas-a-pas">Comment préparer ta page, étape par étape ?</a></li></ol></nav>
   <article class="prose guide">
 <h2 id="une-page">Pourquoi une page suffit pour commencer&nbsp;?</h2>
 <p>Le cahier des charges classique décrit tout le logiciel avant de commencer : chaque écran, chaque règle, chaque contrainte technique. Il est utile pour les gros projets et les appels d’offres. Pour une petite entreprise, il pose deux problèmes :</p>
@@ -305,6 +322,23 @@
 <p>Ce dont un développeur a besoin au départ, c’est de <strong>comprendre ton métier et ce qui coince</strong>. On appelle parfois ça une « expression de besoin ». Le détail se construit ensuite, ensemble, à partir d’écrans que tu peux tester. C’est d’ailleurs comme ça que commencent nos projets de <a href="/logiciels/">logiciels sur mesure</a> : pas de pavé à rédiger, mais beaucoup de questions.</p>
 <p>Pas encore sûr d’avoir besoin d’un logiciel ? Commence par <a href="/blog/quand-passer-a-un-logiciel/">les signes qu’il est temps de quitter Excel, le papier et WhatsApp</a>.</p>
 <p class="g-astuce"><span>Le repère</span>Décris le problème, pas la solution. « Je perds des devis parce que j’oublie de relancer » vaut mieux que « je veux un bouton de relance ».</p>
+
+<h2 id="cahier-classique">Que contient un cahier des charges logiciel classique&nbsp;?</h2>
+<p>Un cahier des charges logiciel complet peut être organisé en six grandes parties. Voici un plan simple pour comprendre ce que chacune contient, avec un exemple rempli pour une entreprise imaginaire de travaux :</p>
+<div class="gw-cdc-cadre">
+<table class="gw-cdc">
+  <thead><tr><th scope="col">Partie</th><th scope="col">Ce qu’elle décrit</th><th scope="col">Exemple rempli</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Le contexte</th><td>L’entreprise, son activité et pourquoi le projet démarre.</td><td>Entreprise de travaux de 4 personnes. Les devis sont sur Excel, le planning au tableau, les échanges sur WhatsApp.</td></tr>
+    <tr><th scope="row">Les objectifs</th><td>Ce qu’on veut améliorer grâce au logiciel.</td><td>Ne plus oublier de relancer un devis. Voir les chantiers de la semaine d’un coup d’œil.</td></tr>
+    <tr><th scope="row">Les utilisateurs</th><td>Qui s’en sert, ce que chacun peut voir et modifier.</td><td>Le patron et la secrétaire au bureau. Deux techniciens sur téléphone, qui ne voient pas les prix.</td></tr>
+    <tr><th scope="row">Les besoins fonctionnels</th><td>Ce que le logiciel doit faire, fonction par fonction.</td><td>Devis, planning, fiche chantier sur téléphone. Plus tard : signature du devis en ligne.</td></tr>
+    <tr><th scope="row">Les contraintes techniques</th><td>Les outils à garder ou à relier, les appareils, l’hébergement, la sécurité.</td><td>Garder le logiciel de compta de l’expert-comptable et l’agenda Google.</td></tr>
+    <tr><th scope="row">Le budget et le calendrier</th><td>L’enveloppe prévue et les grandes étapes.</td><td>Une fourchette, et une mise en service avant le printemps.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Ta page d’une page couvre les mêmes besoins, mais les organise en sept questions plus simples. Le but n’est pas de tout fixer avant de commencer : tu donnes au développeur de quoi comprendre ton activité et poser les bonnes questions. Le détail se construit ensuite, ensemble, à partir des premiers écrans.</p>
 
 <h2 id="contenu">Que mettre dans ta page&nbsp;?</h2>
 <p>Sept rubriques, quelques lignes chacune. Si une rubrique te bloque, laisse-la vide : elle se remplira pendant le premier échange.</p>
