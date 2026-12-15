@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>13 skills gratuits pour Claude | Kits du Club</title>
+<meta name="description" content="C'est comme des applis pour Claude. Les 13 skills expliqués en une phrase, avec la commande à copier et la page officielle.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="13 skills gratuits pour Claude">
+<meta property="og:description" content="Ce que fait chaque skill, la commande à copier et la page officielle. Partagé par Leeroy (Onlee).">
+<link rel="icon" type="image/png" href="/assets/favicon-32.png?v=2">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500 800;font-stretch:100%;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;font-display:swap;src:url(/assets/fonts/bricolage-grotesque-latin.woff2) format("woff2")}</style>
+<style>
+  :root{--bleu:#0055FF;--bleu-clair:#3D7BFF;--nuit:#0B0D12;--carte:#141821;--trait:#262C38;--texte:#EEF1F6;--doux:#A9B1BF;--orange:#FFB020;--papier:#F3F5F9;--encre:#151922}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--nuit);color:var(--texte)}
+  body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;padding:max(14px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom));
+    background:radial-gradient(120% 50% at 50% -12%,rgba(0,85,255,.24),transparent 60%),var(--nuit)}
+  .wrap{max-width:520px;margin:0 auto}
+  .haut{display:flex;align-items:center;gap:9px;color:var(--doux);font-size:13px}
+  .haut img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+  .haut b{color:var(--texte)}
+  h1{margin:12px 0 3px;font:800 29px/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+  .chapo{margin:0;color:var(--doux);font-size:14.5px;line-height:1.4}
+  button{font:inherit;cursor:pointer}
+  :focus-visible{outline:2px solid var(--bleu-clair);outline-offset:2px}
+
+  .bloc{margin-top:13px}
+  .tete{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+  .tete h2{margin:0;font:800 17px/1.15 "Bricolage Grotesque",sans-serif}
+  .copier{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid #3A4252;background:var(--carte);color:var(--texte);border-radius:10px;padding:7px 11px;font-weight:600;font-size:13.5px;line-height:1}
+  .copier svg{width:14px;height:14px}
+  .copier.ok{border-color:var(--bleu);color:#9FB6FF}
+  .principal .copier{background:var(--bleu);border-color:var(--bleu);color:#fff;box-shadow:0 6px 18px rgba(0,85,255,.35)}
+  .principal .copier.ok{background:#fff;color:var(--bleu)}
+
+
+  ol.etapes{margin:0;padding:0;list-style:none;counter-reset:e}
+  ol.etapes li{counter-increment:e;position:relative;padding:0 0 0 27px;font-size:14px;line-height:1.38}
+  ol.etapes li+li{margin-top:5px}
+  ol.etapes li::before{content:counter(e);position:absolute;left:0;top:0;width:19px;height:19px;border-radius:50%;background:var(--bleu);color:#fff;font:800 11.5px/19px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;text-align:center}
+  ol.etapes b{font-weight:650}
+
+  code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--carte);border:1px solid var(--trait);border-radius:6px;padding:1px 5px;color:var(--texte)}
+
+  .suite{margin-top:30px;border-top:1px solid var(--trait);padding-top:20px}
+  .club{margin-top:26px}
+  .club p{margin:0;color:var(--doux);font-size:14.5px}
+  .club a{display:flex;justify-content:center;margin-top:12px;border-radius:14px;padding:16px;text-decoration:none;color:var(--texte);font-weight:600;border:1px solid #3A4252}
+  .pied{margin-top:24px;color:#7C8494;font-size:12.5px;line-height:1.5}
+  .pied a{color:#9FB6FF}
+  @media (prefers-reduced-motion:no-preference){.copier{transition:background-color .15s,color .15s,border-color .15s}}
+  .commande{display:flex;align-items:center;gap:8px;background:var(--papier);color:var(--encre);border-radius:12px;padding:12px 13px;font:600 14px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+  .commande code{background:none;border:0;padding:0;color:inherit;font:inherit}
+  .commande{align-items:flex-start;font-size:13px}
+
+  /* Les 13 skills */
+  .bloc a{color:#9FB6FF}
+  .besoin{margin:9px 0 0;color:var(--doux);font-size:13.5px;line-height:1.45}
+  .skill{margin-top:12px;border:1px solid var(--trait);border-radius:14px;background:var(--carte);padding:14px;scroll-margin-top:12px}
+  .skill h3{display:flex;align-items:baseline;gap:9px;margin:0 0 4px;font:800 19px/1.2 "Bricolage Grotesque",sans-serif}
+  .skill .num{min-width:1.1em;color:var(--bleu-clair)}
+  .skill>p{margin:0;font-size:15px;line-height:1.42}
+  .skill .commande{margin-top:10px;padding:11px 12px}
+  .commande code{min-width:0}
+  .commande .m{display:inline-block;max-width:100%}
+  .commande .l{display:block}
+  .commande .l+.l{margin-top:7px;padding-top:7px;border-top:1px solid #D9DEE7}
+  .commande.texte code{white-space:pre-wrap;font-weight:500}
+  .actions{display:flex;align-items:center;gap:18px;margin-top:9px}
+  .actions .copier{min-height:42px;padding:0 16px;font-size:14.5px;box-shadow:none}
+  .actions a{display:inline-flex;align-items:center;min-height:42px;color:#9FB6FF;font-size:14.5px;font-weight:600}
+  .skill p.utile{margin-top:8px;color:var(--doux);font-size:13.5px;line-height:1.45}
+  .skill p.utile b{color:var(--texte);font-weight:600}
+  .lot{margin-top:13px;border-top:1px solid var(--trait);padding-top:12px}
+  .lot p{margin:0;font-size:14px;line-height:1.42}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="haut">
+    <img src="/assets/leeroy-mini.webp" width="28" height="28" alt="">
+    <span>Partagé par <b>Leeroy</b>, Kits du Club</span>
+  </div>
+
+  <h1>13 skills gratuits pour Claude</h1>
+  <p class="chapo">C'est comme des applis pour Claude&nbsp;: chacun lui apprend à faire une chose en plus.</p>
+
+  <section class="bloc" style="margin-top:20px">
+    <div class="tete"><h2>Comment ajouter un skill</h2></div>
+    <ol class="etapes">
+      <li><b>Regarde ce que contient un skill avant de l'ajouter</b>, avec le lien «&nbsp;Page officielle&nbsp;».</li>
+      <li>Sur ton ordinateur, ouvre le <b>Terminal</b> (sur Windows&nbsp;: <b>PowerShell</b>).</li>
+      <li>Colle la commande du skill, appuie sur Entrée, puis réponds oui (Yes) s'il te demande de confirmer.</li>
+      <li>Ouvre <b>Claude Code</b>, commence une nouvelle conversation et demande ce que tu veux, en français.</li>
+    </ol>
+    <p class="besoin">Tu es sur ton téléphone&nbsp;? Garde le lien de cette page pour l'ouvrir sur ton ordinateur. Il te faut <a href="https://code.claude.com/docs/fr/quickstart">Claude Code</a> (avec un abonnement Claude payant) et <a href="https://nodejs.org/fr/download">Node.js</a> (gratuit, version 22.20 ou plus).</p>
+  </section>
+
+  <section class="bloc principal" style="margin-top:26px">
+    <div class="tete" style="margin-bottom:0"><h2>Les 13 skills</h2></div>
+    <article class="skill" id="skill-1">
+      <h3><span class="num">1</span>Grill Me</h3>
+      <p>Améliore tes demandes&nbsp;: Claude te pose les bonnes questions avant de commencer.</p>
+      <div class="commande"><code id="cmd-1"><span class="m">claude</span> <span class="m">plugin</span> <span class="m">install</span> <span class="m">mattpocock-skills@claude-plugins-official</span></code></div>
+      <div class="actions"><button type="button" class="copier" data-copie="cmd-1" data-libelle="Copier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copier</span><i class="vh"> la commande de Grill Me</i></button><a href="https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me">Page officielle<i class="vh"> de Grill Me</i></a></div>
+      <p class="utile">Ensuite, tape <b>/grill-me</b> et raconte ton idée. La commande ajoute aussi les autres skills du même auteur.</p>
+    </article>
+    <article class="skill" id="skill-2">
+      <h3><span class="num">2</span>Caveman</h3>
+      <p>Raccourcit les réponses de Claude.</p>
+      <div class="commande"><code id="cmd-2"><span class="m">npx</span> <span class="m">skills</span> <span class="m">add</span> <span class="m">JuliusBrussee/caveman</span> <span class="m">--skill</span> <span class="m">caveman</span> <span class="m">-g</span> <span class="m">-a</span> <span class="m">claude-code</span></code></div>
+      <div class="actions"><button type="button" class="copier" data-copie="cmd-2" data-libelle="Copier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copier</span><i class="vh"> la commande de Caveman</i></button><a href="https://github.com/JuliusBrussee/caveman/tree/main/skills/caveman">Page officielle<i class="vh"> de Caveman</i></a></div>
+      <p class="utile">Notre essai, sur une même question&nbsp;: 180 mots sont devenus 61. Tape <b>/caveman</b> pour le lancer, <b>stop caveman</b> pour l'arrêter.</p>
+      <p class="utile">Cette commande prend seulement le skill, et ça suffit. L'installation complète de leur page ajoute un programme par lequel passent les échanges de Claude Code.</p>
+    </article>
+    <article class="skill" id="skill-3">
+      <h3><span class="num">3</span>Agent Browser</h3>
+      <p>Navigue tout seul sur internet&nbsp;: Claude ouvre les pages, les lit et clique.</p>
+      <div class="commande"><code id="cmd-3"><span class="l"><span class="m">npm</span> <span class="m">install</span> <span class="m">-g</span> <span class="m">agent-browser</span></span><span class="l"><span class="m">agent-browser</span> <span class="m">install</span></span><span class="l"><span class="m">npx</span> <span class="m">skills</span> <span class="m">add</span> <span class="m">vercel-labs/agent-browser</span> <span class="m">--skill</span> <span class="m">agent-browser</span> <span class="m">-g</span> <span class="m">-a</span> <span class="m">claude-code</span></span></code></div>
+      <div class="actions"><button type="button" class="copier" data-copie="cmd-3" data-libelle="Copier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copier</span><i class="vh"> la commande de Agent Browser</i></button><a href="https://github.com/vercel-labs/agent-browser">Page officielle<i class="vh"> de Agent Browser</i></a></div>
+      <p class="utile">Trois lignes&nbsp;: l'outil, son navigateur, puis le skill. Garde un œil sur ce qu'il fait, surtout avant un envoi ou un paiement.</p>
+    </article>
+    <article class="skill" id="skill-4">
+      <h3><span class="num">4</span>Find Skills</h3>
+      <p>Trouve le skill qu'il te faut&nbsp;: tu dis ce que tu veux faire, il cherche.</p>
+      <div class="commande"><code id="cmd-4"><span class="m">npx</span> <span class="m">skills</span> <span class="m">add</span> <span class="m">vercel-labs/skills</span> <span class="m">--skill</span> <span class="m">find-skills</span> <span class="m">-g</span> <span class="m">-a</span> <span class="m">claude-code</span></code></div>
+      <div class="actions"><button type="button" class="copier" data-copie="cmd-4" data-libelle="Copier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copier</span><i class="vh"> la commande de Find Skills</i></button><a href="https://github.com/vercel-labs/skills/tree/main/skills/find-skills">Page officielle<i class="vh"> de Find Skills</i></a></div>
+      <p class="utile">Exemple&nbsp;: «&nbsp;Est-ce qu'il existe un skill pour faire mes factures&nbsp;?&nbsp;»</p>
+    </article>
+    <article class="skill" id="skill-5">
+      <h3><span class="num">5</span>Anti UI Slop</h3>
+      <p>Aide à enlever le côté «&nbsp;fait par une IA&nbsp;» de ton site ou de ton appli.</p>
+      <div class="commande"><code id="cmd-5"><span class="m">npx</span> <span class="m">skills</span> <span class="m">add</span> <span class="m">uizze/uizze</span> <span class="m">--skill</span> <span class="m">anti-ui-slop</span> <span class="m">-g</span> <span class="m">-a</span> <span class="m">claude-code</span></code></div>
+      <div class="actions"><button type="button" class="copier" data-copie="cmd-5" data-libelle="Copier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copier</span><i class="vh"> la commande de Anti UI Slop</i></button><a href="https://github.com/uizze/uizze/tree/main/skills/anti-ui-slop">Page officielle<i class="vh"> de Anti UI Slop</i></a></div>
+      <p class="utile">Le skill marche sans compte. Leur service payant est en option.</p>
+    </article>
+    <article class="skill" id="skill-6">
+      <h3><span class="num">6</span>Web Design Guidelines</h3>
+      <p>Améliore tes designs&nbsp;: Claude relit ton site et te montre quoi corriger.</p>
+      <div class="commande"><code id="cmd-6"><span class="m">npx</span> <span class="m">skills</span> <span class="m">add</span> <span class="m">vercel-labs/agent-skills</span> <span class="m">--skill</span> <span class="m">web-design-guidelines</span> <span class="m">-g</span> <span class="m">-a</span> <span class="m">claude-code</span></code></div>
+      <div class="actions"><button type="button" class="copier" data-copie="cmd-6" data-libelle="Copier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copier</span><i class="vh"> la commande de Web Design Guidelines</i></button><a href="https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines">Page officielle<i class="vh"> de Web Design Guidelines</i></a></div>
+      <p class="utile">Il lit les fichiers de ton site&nbsp;: ouvre Claude Code dans leur dossier.</p>
+    </article>
+    <article class="skill" id="skill-7">
+      <h3><span class="num">7</span>Canvas Design</h3>
+      <p>Améliore tes designs&nbsp;: Claude crée des affiches et des visuels, en image ou en PDF.</p>
+      <div class="commande"><code id="cmd-7"><span class="m">npx</span> <span class="m">skills</span> <span class="m">add</span> <span class="m">anthropics/skills</span> <span class="m">--skill</span> <span class="m">canvas-design</span> <span class="m">-g</span> <span class="m">-a</span> <span class="m">claude-code</span></code></div>
+      <div class="actions"><button type="button" class="copier" data-copie="cmd-7" data-libelle="Copier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copier</span><i class="vh"> la commande de Canvas Design</i></button><a href="https://github.com/anthropics/skills/tree/main/skills/canvas-design">Page officielle<i class="vh"> de Canvas Design</i></a></div>
+      <p class="utile">Fait par Anthropic, qui crée Claude.</p>
+    </article>
+    <article class="skill" id="skill-8">
+      <h3><span class="num">8</span>SEO Audit</h3>
+      <p>T'aide à remonter sur Google&nbsp;: Claude cherche ce qui peut freiner ton site.</p>
+      <div class="commande"><code id="cmd-8"><span class="m">npx</span> <span class="m">skills</span> <span class="m">add</span> <span class="m">coreyhaines31/marketingskills</span> <span class="m">--skill</span> <span class="m">seo-audit</span> <span class="m">-g</span> <span class="m">-a</span> <span class="m">claude-code</span></code></div>
+      <div class="actions"><button type="button" class="copier" data-copie="cmd-8" data-libelle="Copier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copier</span><i class="vh"> la commande de SEO Audit</i></button><a href="https://github.com/coreyhaines31/marketingskills/tree/main/skills/seo-audit">Page officielle<i class="vh"> de SEO Audit</i></a></div>
+      <p class="utile">Ce sont des conseils à appliquer, pas une place garantie.</p>
+      <div class="lot">
+        <p><b>Les numéros 8, 9, 12 et 13 sont du même auteur.</b> Pour ajouter les 4 d'un coup&nbsp;:</p>
+        <div class="commande"><code id="cmd-lot"><span class="m">npx</span> <span class="m">skills</span> <span class="m">add</span> <span class="m">coreyhaines31/marketingskills</span> <span class="m">--skill</span> <span class="m">seo-audit</span> <span class="m">ai-seo</span> <span class="m">content-strategy</span> <span class="m">pricing</span> <span class="m">-g</span> <span class="m">-a</span> <span class="m">claude-code</span></code></div>
+        <div class="actions"><button type="button" class="copier" data-copie="cmd-lot" data-libelle="Copier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copier</span><i class="vh"> la commande qui ajoute les 4</i></button></div>
+      </div>
+    </article>
+    <article class="skill" id="skill-9">
+      <h3><span class="num">9</span>AI SEO</h3>
+      <p>T'aide à être cité par les IA comme ChatGPT, quand quelqu'un leur pose une question.</p>
+      <div class="commande"><code id="cmd-9"><span class="m">npx</span> <span class="m">skills</span> <span class="m">add</span> <span class="m">coreyhaines31/marketingskills</span> <span class="m">--skill</span> <span class="m">ai-seo</span> <span class="m">-g</span> <span class="m">-a</span> <span class="m">claude-code</span></code></div>
+      <div class="actions"><button type="button" class="copier" data-copie="cmd-9" data-libelle="Copier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copier</span><i class="vh"> la commande de AI SEO</i></button><a href="https://github.com/coreyhaines31/marketingskills/tree/main/skills/ai-seo">Page officielle<i class="vh"> de AI SEO</i></a></div>
+      <p class="utile">Déjà ajouté si tu as pris les 4 d'un coup au <a href="#skill-8">numéro&nbsp;8</a>.</p>
+    </article>
+    <article class="skill" id="skill-10">
+      <h3><span class="num">10</span>Video Lens</h3>
+      <p>Résume une vidéo YouTube&nbsp;: tu colles le lien, tu lis les points importants.</p>
+      <div class="commande"><code id="cmd-10"><span class="m">npx</span> <span class="m">skills</span> <span class="m">add</span> <span class="m">kar2phi/video-lens</span> <span class="m">--skill</span> <span class="m">video-lens</span> <span class="m">video-lens-gallery</span> <span class="m">video-lens-recs</span> <span class="m">-g</span> <span class="m">-a</span> <span class="m">claude-code</span></code></div>
+      <div class="actions"><button type="button" class="copier" data-copie="cmd-10" data-libelle="Copier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copier</span><i class="vh"> la commande de Video Lens</i></button><a href="https://github.com/kar2phi/video-lens">Page officielle<i class="vh"> de Video Lens</i></a></div>
+      <p class="utile">YouTube seulement, sans les Shorts. Il te faut aussi Python 3, sur Mac ou Linux (sur Windows, ce n'est pas garanti).</p>
+    </article>
+    <article class="skill" id="skill-11">
+      <h3><span class="num">11</span>Video Use</h3>
+      <p>Monte des vidéos&nbsp;: il coupe les blancs, ajoute les sous-titres et te rend le fichier final.</p>
+      <div class="commande texte"><code id="cmd-11">Set up https://github.com/browser-use/video-use for me.
+
+Read install.md first to install this repo, wire up ffmpeg, register the skill with whichever agent you're running under, and set up the ElevenLabs API key — ask me to paste it when you need it. Then read SKILL.md for daily usage, and always read helpers/ because that's where the editing scripts live. After install, don't transcribe anything on your own — just tell me it's ready and wait for me to drop footage into a folder.</code></div>
+      <div class="actions"><button type="button" class="copier" data-copie="cmd-11" data-libelle="Copier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copier</span><i class="vh"> le texte pour Video Use</i></button><a href="https://github.com/browser-use/video-use">Page officielle<i class="vh"> de Video Use</i></a></div>
+      <p class="utile">Ce texte se colle <b>dans Claude Code</b>, pas dans le terminal&nbsp;: il demande à Claude de faire l'installation.</p>
+      <p class="utile">Il te faut une clé ElevenLabs, le service qui transforme la voix en texte. Il a ses propres tarifs.</p>
+    </article>
+    <article class="skill" id="skill-12">
+      <h3><span class="num">12</span>Content Strategy</h3>
+      <p>Prépare ta stratégie de contenu&nbsp;: quoi publier, et dans quel ordre.</p>
+      <div class="commande"><code id="cmd-12"><span class="m">npx</span> <span class="m">skills</span> <span class="m">add</span> <span class="m">coreyhaines31/marketingskills</span> <span class="m">--skill</span> <span class="m">content-strategy</span> <span class="m">-g</span> <span class="m">-a</span> <span class="m">claude-code</span></code></div>
+      <div class="actions"><button type="button" class="copier" data-copie="cmd-12" data-libelle="Copier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copier</span><i class="vh"> la commande de Content Strategy</i></button><a href="https://github.com/coreyhaines31/marketingskills/tree/main/skills/content-strategy">Page officielle<i class="vh"> de Content Strategy</i></a></div>
+      <p class="utile">Déjà ajouté si tu as pris les 4 d'un coup au <a href="#skill-8">numéro&nbsp;8</a>.</p>
+    </article>
+    <article class="skill" id="skill-13">
+      <h3><span class="num">13</span>Pricing</h3>
+      <p>T'aide à savoir combien faire payer.</p>
+      <div class="commande"><code id="cmd-13"><span class="m">npx</span> <span class="m">skills</span> <span class="m">add</span> <span class="m">coreyhaines31/marketingskills</span> <span class="m">--skill</span> <span class="m">pricing</span> <span class="m">-g</span> <span class="m">-a</span> <span class="m">claude-code</span></code></div>
+      <div class="actions"><button type="button" class="copier" data-copie="cmd-13" data-libelle="Copier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copier</span><i class="vh"> la commande de Pricing</i></button><a href="https://github.com/coreyhaines31/marketingskills/tree/main/skills/pricing">Page officielle<i class="vh"> de Pricing</i></a></div>
+      <p class="utile">Il est pensé d'abord pour les logiciels. Il propose, c'est toi qui décides.</p>
+      <p class="utile">Déjà ajouté si tu as pris les 4 d'un coup au <a href="#skill-8">numéro&nbsp;8</a>.</p>
+    </article>
+  </section>
+
+  <div class="suite">
+    <div class="club" style="margin-top:0">
+      <p>Tu veux d'autres kits comme ça&nbsp;? Dans le Club, on se partage des outils entre entrepreneurs. <b>Ce n'est pas obligatoire pour récupérer les skills.</b></p>
+      <a href="https://onlee.fr/club" data-club="13-skills">Rejoindre la communauté (gratuit)</a>
+    </div>
+
+    <p class="pied">Skills gratuits et open source, écrits par d'autres&nbsp;: Matt Pocock, Corey Haines, kar2phi, Browser Use et Vercel Labs (licence MIT), Julius Brussee, Uizze, Anthropic et Vercel Labs pour Agent Browser (licence Apache 2.0). Nous n'avons pas essayé Agent Browser, Video Lens ni Video Use. Informations relevées le 15/12/2026. Onlee n'est lié ni à Anthropic ni à ces auteurs. Page proposée par Leeroy, <a href="https://onlee.fr">onlee.fr</a></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  function texte(cle){
+    var e=document.getElementById(cle),l=e?e.querySelectorAll('.l'):[];
+    if(l.length)return [].map.call(l,function(x){return x.textContent}).join('\n');
+    return e?e.textContent:'';
+  }
+  function secours(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='-1000px';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);return ok}
+  [].forEach.call(document.querySelectorAll('button.copier'),function(b){
+    var s=b.querySelector('span'),lib=b.getAttribute('data-libelle');
+    b.addEventListener('click',function(){
+      var t=texte(b.getAttribute('data-copie'));
+      var fait=function(){b.classList.add('ok');s.textContent='Copié';setTimeout(function(){b.classList.remove('ok');s.textContent=lib},2000)};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(fait,function(){if(secours(t))fait()})}
+      else if(secours(t))fait();
+    });
+  });
+})();
+</script>
+<script src="/js/trafic.js"></script>
+</body>
+</html>
