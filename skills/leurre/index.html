@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Un faux fichier qui sonne l&#x27;alarme | Kits du Club</title>
-<meta name="description" content="Canarytokens crée un faux fichier qui te prévient par mail quand quelqu&#x27;un l&#x27;ouvre. Gratuit, sans logiciel à installer : les 3 étapes et ce qu&#x27;il faut savoir.">
+<title>Des leurres contre l&#x27;IA qui copie ton appli | Kits du Club</title>
+<meta name="description" content="BLA, outil open source de défense, brouille la version publiée de ton propre logiciel et y glisse des fausses pistes pour les IA qui la recopient : comment ça marche et ses limites.">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="Un faux fichier qui sonne l&#x27;alarme">
-<meta property="og:description" content="Canarytokens crée un faux fichier qui te prévient par mail quand quelqu&#x27;un l&#x27;ouvre. Gratuit, sans logiciel à installer : les 3 étapes et ce qu&#x27;il faut savoir.">
+<meta property="og:title" content="Des leurres contre l&#x27;IA qui copie ton appli">
+<meta property="og:description" content="BLA, outil open source de défense, brouille la version publiée de ton propre logiciel et y glisse des fausses pistes pour les IA qui la recopient : comment ça marche et ses limites.">
 <link rel="icon" type="image/png" href="/assets/favicon-32.png?v=2">
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500 800;font-stretch:100%;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;font-display:swap;src:url(/assets/fonts/bricolage-grotesque-latin.woff2) format("woff2")}</style>
@@ -128,17 +128,21 @@
     <span>Partagé par <b>Leeroy</b>, Kits du Club</span>
   </div>
 
-  <h1>Un faux fichier qui sonne l'alarme</h1>
-  <p class="chapo">Canarytokens crée un faux fichier qui te prévient par mail quand quelqu'un l'ouvre. C'est gratuit, sans logiciel à installer.</p>
-  <div class="attention" role="note" style="margin-top:14px"><h3 style="margin-top:0">Avant de commencer</h3><ul><li><b>Seulement sur tes propres ordinateurs, dossiers et locaux.</b></li><li><b>Aucune vraie donnée</b> dans le faux fichier.</li></ul></div>
+  <h1>Des leurres contre l'IA qui copie ton appli</h1>
+  <p class="chapo">BLA («&nbsp;Blind LLM Agents&nbsp;») est un outil open source de défense. Il protège la version publiée de <b>ton propre</b> logiciel contre les IA qui la lisent pour la recopier.</p>
+  <div class="attention" role="note" style="margin-top:14px"><h3 style="margin-top:0">Avant de commencer</h3><ul><li><b>Seulement pour ton propre logiciel.</b> La page officielle dit «&nbsp;Defensive Use Only&nbsp;».</li><li>Il te faut <b>Node.js 22</b> ou plus récent.</li><li><b>Nous ne l'avons pas essayé.</b></li></ul></div>
 
   <section class="bloc principal" style="margin-top:22px">
-    <div class="tete"><h2>Les 3 étapes</h2><a class="copier" href="https://canarytokens.org">Ouvrir le site</a></div>
+    <div class="tete"><h2>Comment ça marche</h2><a class="copier" href="https://github.com/qybaihe/bla">Page officielle</a></div>
+    <p class="legende" style="font-size:14.5px;color:var(--texte)">Il travaille sur les fichiers produits pour la mise en ligne (dossiers <code>dist/</code>, <code>build/</code>…), <b>pas sur ton code de travail</b>. Il les brouille et y glisse des fausses pistes, comme de fausses cartes du code.</p>
+    <h3 style="margin:14px 0 8px;font-size:14px;color:var(--doux);font-weight:650">Les étapes de la page officielle</h3>
     <ol class="etapes">
-      <li>Sur <b>canarytokens.org</b>, choisis <b>« MS Word »</b> (ou « QR Code »). Donne ton adresse mail et une petite note pour te rappeler où tu l'as posé.</li>
-      <li><b>Télécharge le fichier</b>, renomme-le («&nbsp;mots de passe&nbsp;», «&nbsp;salaires&nbsp;»…) et range-le là où personne n'a de raison d'aller.</li>
-      <li><b>Ouvre-le une fois toi-même</b> : tu dois recevoir le mail.</li>
+      <li>Un <b>aperçu</b>, qui n'écrit rien.</li>
+      <li>Une <b>copie protégée</b>, rangée à part.</li>
+      <li>La <b>mise en place</b>, qui garde l'original hors du projet.</li>
+      <li>Le <b>retour en arrière</b>, si besoin.</li>
     </ol>
+    <p class="legende" style="margin-top:10px">Puis lance tes tests&nbsp;: il faut vérifier que l'appli marche pareil.</p>
   </section>
 
   <p class="legende" style="margin-top:16px">Tu es sur ton téléphone ? Garde le lien de cette page pour l'ouvrir sur ton ordinateur.</p>
@@ -153,16 +157,16 @@
     <div class="attention" role="note" style="margin-top:0">
       <h3>À savoir</h3>
       <ul>
-        <li><b>Ça te prévient, ça ne bloque rien.</b> Personne n'est empêché d'ouvrir tes dossiers.</li>
-        <li>L'alerte du fichier Word part s'il est ouvert avec <b>Microsoft Word, sur Windows ou sur Mac</b>. Avec un autre logiciel, elle peut ne pas partir.</li>
-        <li>Le QR code prévient quand quelqu'un <b>le scanne et ouvre la page</b>.</li>
+        <li><b>Ça ne bloque pas la copie.</b> Ça la rend plus chère et plus lente.</li>
+        <li>Dans le test mesuré publié sur sa page (un seul agent, de petits exemples), l'IA a dépensé <b>de 1,9 à 3,6 fois plus de jetons</b>, mais elle a quand même tout refait.</li>
+        <li>Le chiffre de «&nbsp;1&nbsp;293 fois&nbsp;» de la page est un calcul interne, pas une mesure.</li>
+        <li>BLA ne garantit pas le secret, et il n'arrête pas tous les outils d'analyse. Des outils publiés pour défaire BLA existent déjà.</li>
       </ul>
     </div>
 
     <section class="bloc" style="margin-top:22px">
-      <div class="tete"><h2>Les pages officielles</h2></div>
-      <a class="lien" href="https://canarytokens.org">Canarytokens</a>
-      <a class="lien" href="https://docs.canarytokens.org/guide/">Le guide officiel</a>
+      <div class="tete"><h2>La page officielle</h2></div>
+      <a class="lien" href="https://github.com/qybaihe/bla">Voir BLA sur GitHub</a>
     </section>
 
     <div class="club">
@@ -170,7 +174,7 @@
       <a href="https://onlee.fr/club" data-club="leurre">Rejoindre la communauté (gratuit)</a>
     </div>
 
-    <p class="pied">Onlee n'est pas lié à Canarytokens. Informations relevées sur le guide officiel le 18/12/2026. Page proposée par Leeroy, <a href="https://onlee.fr">onlee.fr</a></p>
+    <p class="pied">BLA est un projet open source, licence MIT. Onlee n'est pas lié à ses auteurs. Informations relevées le 18/12/2026. Page proposée par Leeroy, <a href="https://onlee.fr">onlee.fr</a></p>
   </div>
 </div>
 
