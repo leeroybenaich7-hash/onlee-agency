@@ -645,6 +645,7 @@ li.ok .coche svg{opacity:1;transform:none}
     <!-- 06/12/2026 : les sites de la page en vrais liens, lisibles sans JavaScript (Google et les IA) -->
     <nav class="sites-index" aria-label="Les sites de cette page">
       <span>Les sites de cette page</span>
+      <a href="https://myopticcity.fr/" target="_blank" rel="noopener">Optic City <span aria-hidden="true">↗</span></a>
       <a href="https://nao-pilates.vercel.app/" target="_blank" rel="noopener">nao · studio pilates <span aria-hidden="true">↗</span></a>
       <a href="https://homestudiopilates.com/" target="_blank" rel="noopener">Home Studio Pilates <span aria-hidden="true">↗</span></a>
     </nav>
@@ -807,17 +808,17 @@ li.ok .coche svg{opacity:1;transform:none}
 </div>
 
 <script>
-/* ===================== Les sites retenus (captures faites le 11/11/2026) ===================== */
+/* ===================== Les sites retenus (captures faites le 11/11/2026 ; Optic City le 18/12/2026 à la place de Jofre, demande de Leeroy) ===================== */
 var SITES = [
+  { id:'oc', nom:'Optic City', court:'Optic City', metier:'Opticien à Sarcelles', url:'myopticcity.fr', lien:'https://myopticcity.fr/', fond:'#0C0C0D', sombre:true, teinte:'#E4ECE7',
+    fait:"La vraie boutique en photo. Une page par rayon.",
+    points:['Les vraies photos du magasin','Lunettes de vue, solaires, lentilles','Des conseils, pensés pour Google'] },
   { id:'nao', nom:'nao · studio pilates', court:'nao', metier:'Coach de Pilates', url:'nao-pilates.vercel.app', lien:'https://nao-pilates.vercel.app/', fond:'#FCECDF', teinte:'#F9E4D6',
     fait:"Un site à son image. On réserve en un message.",
     points:['Ses couleurs, partout','Anglais, français, hébreu','Réservation par WhatsApp'] },
   { id:'hsp', nom:'Home Studio Pilates', court:'Home Studio', metier:'Pilates à la maison', url:'homestudiopilates.com', lien:'https://homestudiopilates.com/', fond:'#5C1F2B', sombre:true, teinte:'#EFE7DD',
     fait:"Une boutique en trois langues. L'hébreu se lit de droite à gauche.",
-    points:['Boutique Shopify','Anglais, français, hébreu','Un journal de conseils, pensé pour Google'] },
-  { id:'jofre', nom:'Jofre Tapis Logo', court:'Jofre', metier:'Fabricant de tapis', url:'jofre-tapis-logo.fr', lien:null, note:'Nouvelle version en préparation', fond:'#FFFFFF', teinte:'#EEEBE5',
-    fait:"Ses réalisations d'abord. Une page par métier.",
-    points:['Un mur de vraies photos','Restaurant, hôtel, opticien…','Le référencement Google gardé'] }
+    points:['Boutique Shopify','Anglais, français, hébreu','Un journal de conseils, pensé pour Google'] }
 ];
 SITES.forEach(function(s){ s.top='/sites/img/'+s.id+'-top.webp'; s.sec='/sites/img/'+s.id+'-sec.webp'; s.long='/sites/img/'+s.id+'-long.webp'; s.mob='/sites/img/'+s.id+'-mob.webp'; });
 
@@ -843,9 +844,9 @@ var FLECHE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke
   var par = {}; SITES.forEach(function(s, i){ par[s.id] = i; });
   // [site, image, légende] : trois vues différentes de chaque site, jamais deux fois la même
   var ordre = [
-    [['nao','nao-top','accueil'],['jofre','jofre-real','page Réalisations'],['nao','nao-sec2','les séances']],
-    [['jofre','jofre-top','accueil'],['nao','nao-sec','à propos'],['jofre','jofre-blog','page Conseils']],
-    [['nao','nao-prix','tarifs et contact'],['jofre','jofre-resto','page Restaurants'],['jofre','jofre-sec','les étapes']]
+    [['oc','oc-top','accueil'],['nao','nao-top','accueil'],['hsp','hsp-sec','comment ça se passe']],
+    [['hsp','hsp-top','accueil'],['oc','oc-propos','à propos'],['nao','nao-sec','à propos']],
+    [['oc','oc-vue','lunettes de vue'],['nao','nao-prix','tarifs et contact'],['oc','oc-trouver','nous trouver']]
   ];
   var mur = document.getElementById('mur');
   ordre.forEach(function(col){
@@ -920,7 +921,7 @@ var FLECHE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke
   });
 
   // 3 · l'iPhone affiche un de nos sites ; on le touche pour changer
-  var cycle = [['nao',null,'nao · studio pilates'],['jofre',null,'Jofre · accueil'],['jofre','/sites/img/jofre-realm-mob.webp','Jofre · réalisations']], ci = 0, wt = document.getElementById('wtTel'), nomT = document.getElementById('wtNom');
+  var cycle = [['nao',null,'nao · studio pilates'],['oc',null,'Optic City'],['hsp',null,'Home Studio Pilates']], ci = 0, wt = document.getElementById('wtTel'), nomT = document.getElementById('wtNom');
   function montrerTel(){
     var c = cycle[ci], s0 = SITES.filter(function(x){ return x.id === c[0]; })[0], s = Object.assign({}, s0, c[1] ? { mob:c[1] } : {});
     wt.outerHTML = iphone(s).replace('class="iph"', 'class="iph" id="wtTel" title="Touchez pour changer de site"');
