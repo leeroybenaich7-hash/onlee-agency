@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Un mot à changer dans le lien GitHub | Kits du Club</title>
+<meta name="description" content="Un projet GitHub que tu ne comprends pas ? Remplace « github » par « deepwiki » dans son adresse : tu obtiens une notice du projet, avec des schémas.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Un mot à changer dans le lien GitHub">
+<meta property="og:description" content="Un projet GitHub que tu ne comprends pas ? Remplace « github » par « deepwiki » dans son adresse : tu obtiens une notice du projet, avec des schémas.">
+<link rel="icon" type="image/png" href="/assets/favicon-32.png?v=2">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500 800;font-stretch:100%;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;font-display:swap;src:url(/assets/fonts/bricolage-grotesque-latin.woff2) format("woff2")}</style>
+<style>
+  :root{--bleu:#0055FF;--bleu-clair:#3D7BFF;--nuit:#0B0D12;--carte:#141821;--trait:#262C38;--texte:#EEF1F6;--doux:#A9B1BF;--orange:#FFB020;--papier:#F3F5F9;--encre:#151922}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--nuit);color:var(--texte)}
+  body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;padding:max(14px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom));
+    background:radial-gradient(120% 50% at 50% -12%,rgba(0,85,255,.24),transparent 60%),var(--nuit)}
+  .wrap{max-width:520px;margin:0 auto}
+  .haut{display:flex;align-items:center;gap:9px;color:var(--doux);font-size:13px}
+  .haut img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+  .haut b{color:var(--texte)}
+  h1{margin:12px 0 3px;font:800 29px/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+  .chapo{margin:0;color:var(--doux);font-size:14.5px;line-height:1.4}
+  button{font:inherit;cursor:pointer}
+  :focus-visible{outline:2px solid var(--bleu-clair);outline-offset:2px}
+
+  .bloc{margin-top:13px}
+  .tete{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+  .tete h2{margin:0;font:800 17px/1.15 "Bricolage Grotesque",sans-serif}
+  .copier{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid #3A4252;background:var(--carte);color:var(--texte);border-radius:10px;padding:7px 11px;font-weight:600;font-size:13.5px;line-height:1}
+  .copier svg{width:14px;height:14px}
+  .copier.ok{border-color:var(--bleu);color:#9FB6FF}
+  .principal .copier{background:var(--bleu);border-color:var(--bleu);color:#fff;box-shadow:0 6px 18px rgba(0,85,255,.35)}
+  .principal .copier.ok{background:#fff;color:var(--bleu)}
+
+  a.copier{text-decoration:none}
+  .principal a.copier{padding:9px 13px;font-size:14px}
+  .legende{margin:0 0 6px;color:var(--doux);font-size:13px}
+  /* 1. Le skill : une feuille claire, c'est le texte que Claude suit */
+  .feuille{position:relative;background:var(--papier);color:var(--encre);border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.42;white-space:pre-wrap;overflow-wrap:anywhere;max-height:5.9em;overflow:hidden}
+  .feuille::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.2em;background:linear-gradient(rgba(243,245,249,0),var(--papier))}
+  .ouvert .feuille{max-height:none}
+  .ouvert .feuille::after{display:none}
+  .plus{display:inline-block;margin-top:3px;background:none;border:0;padding:2px 0;color:#9FB6FF;font-size:13.5px;font-weight:600}
+
+  /* 2. Où les coller : une vraie suite, donc numérotée */
+  ol.etapes{margin:0;padding:0;list-style:none;counter-reset:e}
+  ol.etapes li{counter-increment:e;position:relative;padding:0 0 0 27px;font-size:14px;line-height:1.38}
+  ol.etapes li+li{margin-top:5px}
+  ol.etapes li::before{content:counter(e);position:absolute;left:0;top:0;width:19px;height:19px;border-radius:50%;background:var(--bleu);color:#fff;font:800 11.5px/19px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;text-align:center}
+  ol.etapes b{font-weight:650}
+
+  code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--carte);border:1px solid var(--trait);border-radius:6px;padding:1px 5px;color:var(--texte)}
+  .mots{border-top:1px solid var(--trait);max-height:7.6em;overflow:hidden;position:relative}
+  .mots::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.4em;background:linear-gradient(rgba(11,13,18,0),var(--nuit))}
+  .ouvert .mots{max-height:none}
+  .ouvert .mots::after{display:none}
+  .mots h3{margin:9px 0 3px;font-size:13px;font-weight:650;color:var(--doux)}
+  .mots p{margin:0;font-size:14px;line-height:1.45}
+
+  .suite{margin-top:30px;border-top:1px solid var(--trait);padding-top:20px}
+  .suite h3{margin:0 0 8px;font:800 17px/1.2 "Bricolage Grotesque",sans-serif}
+  .suite p{margin:0 0 10px;color:var(--doux);font-size:14.5px}
+  .suite p b{color:var(--texte)}
+  .attention{margin-top:22px;border:1px solid rgba(255,176,32,.45);background:rgba(255,176,32,.07);border-radius:14px;padding:13px 15px}
+  .attention h3{color:var(--orange);margin-bottom:4px}
+  .attention ul{margin:0;padding-left:18px;font-size:14.5px}
+  .attention li{margin:4px 0}
+  .club{margin-top:26px}
+  .club p{margin:0;color:var(--doux);font-size:14.5px}
+  .club a{display:flex;justify-content:center;margin-top:12px;border-radius:14px;padding:16px;text-decoration:none;color:var(--texte);font-weight:600;border:1px solid #3A4252}
+  .pied{margin-top:24px;color:#7C8494;font-size:12.5px;line-height:1.5}
+  .pied a{color:#9FB6FF}
+  @media (prefers-reduced-motion:no-preference){.copier{transition:background-color .15s,color .15s,border-color .15s}}
+  .commande{display:flex;align-items:center;gap:8px;background:var(--papier);color:var(--encre);border-radius:12px;padding:12px 13px;font:600 14px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+  .commande span{color:#6B7280;user-select:none}
+  .commande code{background:none;border:0;padding:0;color:inherit;font:inherit}
+  ul.liste{list-style:none;margin:0;padding:0;border-top:1px solid var(--trait);max-height:9.6em;overflow:hidden;position:relative}
+  ul.liste::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.4em;background:linear-gradient(rgba(11,13,18,0),var(--nuit))}
+  .ouvert ul.liste{max-height:none}
+  .ouvert ul.liste::after{display:none}
+  ul.liste li{padding:6px 0;border-bottom:1px solid var(--trait);font-size:14px;line-height:1.38}
+  ul.liste b{font-weight:650}
+  ul.liste i{font-style:normal;color:var(--doux)}
+  .chiffres{margin:8px 0 0;color:var(--doux);font-size:13px}
+  a.lien{display:flex;justify-content:center;gap:8px;margin-top:9px;border-radius:12px;padding:13px;text-decoration:none;color:var(--texte);font-weight:600;border:1px solid #3A4252;background:var(--carte)}
+  ul.liste li.theme{padding:12px 0 4px;border-bottom:0;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9FB6FF}
+  ul.liste.courte{max-height:none}
+  .nw{white-space:nowrap}
+  ul.liste.courte::after{display:none}
+  .mod{padding:13px 0;border-bottom:1px solid var(--trait)}
+  .mod:first-child{border-top:1px solid var(--trait)}
+  .mod h3{margin:0 0 3px;font:800 16px/1.25 "Bricolage Grotesque",sans-serif}
+  .mod p{margin:0;font-size:14.5px;line-height:1.42}
+  .mod .nom{margin-top:5px;color:var(--doux);font-size:13px}
+  .etape{margin-top:15px}
+  .etape .tete{margin-bottom:6px}
+  .etape .tete p{margin:0;font-size:14.5px;line-height:1.35}
+  .commande{align-items:flex-start;font-size:13px}
+
+  .suite .pied{margin:24px 0 0;color:#7C8494;font-size:12.5px}
+  .commande code{white-space:pre-wrap;min-width:0}
+  .commande.texte{font:500 14px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif}
+</style>
+<style>
+  /* Encadré Onlee (18/12/2026, version 2 choisie par Leeroy) */
+  .oc{position:relative;overflow:hidden;margin-top:22px;border-radius:22px;padding:22px 20px 20px;isolation:isolate;border:1px solid transparent;color:#fff;
+    background:linear-gradient(#10131B,#10131B) padding-box,linear-gradient(135deg,rgba(91,140,255,.95),rgba(91,140,255,.12) 45%,rgba(0,85,255,.55)) border-box;box-shadow:0 24px 60px -30px rgba(0,85,255,.7)}
+  .oc-logo{display:block;width:auto;height:24px;margin:0 0 16px}
+  .oc h3{margin:0;font:800 27px/1.02 "Bricolage Grotesque",sans-serif;letter-spacing:-.035em;text-wrap:balance;color:#fff}
+  .oc h3 span{color:#5B8CFF}
+  .oc p{margin:11px 0 0;font-size:15px;line-height:1.5;color:#B9BAC2;max-width:40ch}
+  .oc-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;height:54px;margin-top:20px;padding:0 6px 0 22px;border-radius:999px;background:#0055FF;color:#fff;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;box-shadow:0 18px 36px -16px rgba(0,85,255,.95)}
+  .oc-btn .rond{width:42px;height:42px;border-radius:50%;background:#fff;color:#0055FF;display:grid;place-items:center}
+  .oc-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .oc-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  @media (hover:hover){.oc-btn:hover{background:#0045D1}}
+  @media (prefers-reduced-motion:no-preference){.oc-btn,.oc-btn .rond{transition:transform .35s cubic-bezier(.16,1,.3,1),background-color .2s}.oc-btn:hover{transform:translateY(-2px)}.oc-btn:hover .rond{transform:rotate(-45deg)}
+    .oc-js .oc{opacity:0;transform:translateY(16px)}.oc-js .oc.vu{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="haut">
+    <img src="/assets/leeroy-mini.webp" width="28" height="28" alt="">
+    <span>Partagé par <b>Leeroy</b>, Kits du Club</span>
+  </div>
+
+  <h1>Un mot à changer dans le lien GitHub</h1>
+  <p class="chapo">Un projet GitHub que tu ne comprends pas&nbsp;? Remplace «&nbsp;github&nbsp;» par «&nbsp;deepwiki&nbsp;» dans son adresse. Tu tombes sur une notice du projet, avec des schémas, et tu peux lui poser tes questions.</p>
+  <div class="attention" role="note" style="margin-top:14px"><h3 style="margin-top:0">Avant de commencer</h3><ul><li>Ça marche pour les <b>projets publics</b>. Les projets privés ne sont pas dans la version gratuite.</li><li>La notice est <b>écrite par une IA</b> (celle de Devin) : vérifie avant de t'en servir.</li></ul></div>
+
+  <section class="bloc principal" style="margin-top:22px">
+    <div class="tete"><h2>Comment faire</h2></div>
+    <div class="etape">
+      <div class="tete"><p><b>1.</b> Ouvre le projet sur GitHub. Dans l'adresse, remplace <b>github</b> par <b>deepwiki</b>.</p></div>
+      <p class="legende" style="margin-top:6px">github.com/propriétaire/projet devient deepwiki.com/propriétaire/projet</p>
+    </div>
+    <div class="etape">
+      <div class="tete"><p><b>2.</b> Lis le <b>plan</b> d'abord : ce que fait chaque partie, avec des schémas et des liens vers le code.</p></div>
+    </div>
+    <div class="etape">
+      <div class="tete"><p><b>3.</b> Pose tes questions sur la page. Par exemple : «&nbsp;Par où je commence&nbsp;?&nbsp;», «&nbsp;Ça marche sur Mac&nbsp;?&nbsp;»</p></div>
+    </div>
+    <div class="etape">
+      <div class="tete"><p><b>Un exemple</b>, ouvert le 20/12/2026 : la notice de MarkItDown, un outil de Microsoft.</p><button type="button" class="copier" data-copie="c1" data-libelle="Copier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copier</span></button></div>
+      <div class="commande texte"><code id="c1">https://deepwiki.com/microsoft/markitdown</code></div>
+    </div>
+  </section>
+
+  <p class="legende" style="margin-top:16px">Tu es sur ton téléphone ? Garde le lien de cette page pour l'ouvrir sur ton ordinateur.</p>
+  <aside class="oc" aria-labelledby="oc-titre">
+    <img class="oc-logo" src="/assets/onlee-logo.png" alt="onlee" width="969" height="504" loading="lazy" decoding="async">
+    <h3 id="oc-titre">Tu préfères <span>qu’on s’en occupe&nbsp;?</span></h3>
+    <p>Onlee met l’IA au travail dans ton entreprise&nbsp;: sites, logiciels sur mesure, automatisations.</p>
+    <a class="oc-btn" href="https://onlee.fr/?utm_source=skills-wiki#rdv" data-onlee="wiki">Réserver un appel<span class="rond"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  </aside>
+  <script>(function(){var c=document.querySelector('.oc');if(!c||!('IntersectionObserver' in window))return;document.documentElement.classList.add('oc-js');var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){c.classList.add('vu');o.disconnect()}})},{rootMargin:'0px 0px -8% 0px'});o.observe(c)})();</script>
+  <div class="suite">
+    <div class="attention" role="note" style="margin-top:0">
+      <h3>À savoir</h3>
+      <ul>
+        <li>Si la notice n'existe pas encore, tu peux <b>proposer le projet</b> (public) sur deepwiki.com.</li>
+        <li>Pour Claude : il existe un <b>connecteur officiel DeepWiki</b> (MCP), décrit sur la page de Devin.</li>
+        <li>La notice peut se tromper : le code reste la référence.</li>
+      </ul>
+    </div>
+
+    <section class="bloc" style="margin-top:22px">
+      <div class="tete"><h2>Les pages officielles</h2></div>
+      <a class="lien" href="https://docs.devin.ai/work-with-devin/deepwiki">DeepWiki, la page officielle de Devin</a>
+      <a class="lien" href="https://deepwiki.com/microsoft/markitdown">L'exemple : MarkItDown sur DeepWiki</a>
+    </section>
+
+    <div class="club">
+      <p>Tu veux d'autres kits comme ça&nbsp;? Dans le Club, on se partage des outils entre entrepreneurs. <b>Ce n'est pas obligatoire pour utiliser ce guide.</b></p>
+      <a href="https://onlee.fr/club" data-club="wiki">Rejoindre la communauté (gratuit)</a>
+    </div>
+
+    <p class="pied">Onlee n'est lié ni à Devin ni à GitHub. Informations relevées le 20/12/2026. Page proposée par Leeroy, <a href="https://onlee.fr">onlee.fr</a></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  function propre(x){return x.textContent.replace(/\s+/g,' ').trim()}
+  function texte(cle){
+    var e=document.getElementById(cle);return e?e.textContent:'';
+  }
+  function secours(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='-1000px';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);return ok}
+  [].forEach.call(document.querySelectorAll('button.copier'),function(b){
+    var s=b.querySelector('span'),lib=b.getAttribute('data-libelle');
+    b.addEventListener('click',function(){
+      var t=texte(b.getAttribute('data-copie'));
+      var fait=function(){b.classList.add('ok');s.textContent='Copié';setTimeout(function(){b.classList.remove('ok');s.textContent=lib},2000)};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(fait,function(){if(secours(t))fait()})}
+      else if(secours(t))fait();
+    });
+  });
+  [].forEach.call(document.querySelectorAll('.plus'),function(b){
+    var bloc=document.getElementById(b.getAttribute('data-ouvre')),lib=b.textContent,ferme=b.getAttribute('data-ferme');
+    b.addEventListener('click',function(){var o=bloc.classList.toggle('ouvert');b.textContent=o?ferme:lib;});
+  });
+})();
+</script>
+<script src="/js/trafic.js"></script>
+</body>
+</html>
