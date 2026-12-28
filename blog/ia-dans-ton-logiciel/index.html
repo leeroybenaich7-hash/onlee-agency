@@ -120,6 +120,14 @@
     },
     {
      "@type": "Question",
+     "name": "C’est quoi, un logiciel de traitement des commandes avec GPT ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "C’est un logiciel relié aux modèles GPT d’OpenAI, l’entreprise qui édite ChatGPT : il leur envoie la commande reçue, récupère les informations lues et prépare la commande à valider. Tu n’as donc pas à copier-coller chaque message dans ChatGPT, et le logiciel peut contrôler le résultat avec tes propres règles. OpenAI indique que les données envoyées par cette connexion technique (l’API) ne servent pas, par défaut, à entraîner ses modèles GPT, mais certaines peuvent être conservées (page d’OpenAI, en anglais, lue le 28/12/2026) : vérifie la durée et le lieu dans le contrat."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Que se passe-t-il si un client change la forme de ses bons de commande ?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -295,7 +303,7 @@
 </div>
 
 </div>
-  <nav class="g-sommaire" aria-label="Sommaire"><p>Au sommaire</p><ol><li><a href="#ou-elle-aide">Où l’IA aide vraiment dans un logiciel ?</a></li><li><a href="#limites">Où l’IA n’aide pas, ou mal ?</a></li><li><a href="#commandes">Comment automatiser la saisie de tes commandes avec l’IA ?</a></li><li><a href="#agent">Agent IA, automatisation, assistant : c’est quoi la différence ?</a></li><li><a href="#erreurs">L’IA peut-elle se tromper sur une commande ?</a></li><li><a href="#champ-par-champ">Traitement des commandes avec l’IA : qu’est-ce qui peut rater, champ par champ ?</a></li><li><a href="#donnees">Et les données de tes clients, avec le RGPD ?</a></li><li><a href="#vaut-le-coup">À partir de combien de commandes ça vaut le coup ?</a></li><li><a href="#chatgpt-ou-logiciel">ChatGPT à côté, ou l’IA branchée dans ton logiciel ?</a></li><li><a href="#pas-a-pas">Comment faire un premier essai, étape par étape ?</a></li></ol></nav>
+  <nav class="g-sommaire" aria-label="Sommaire"><p>Au sommaire</p><ol><li><a href="#ou-elle-aide">Où l’IA aide vraiment dans un logiciel ?</a></li><li><a href="#limites">Où l’IA n’aide pas, ou mal ?</a></li><li><a href="#commandes">Comment automatiser la saisie de tes commandes avec l’IA ?</a></li><li><a href="#agent">Agent IA, automatisation, assistant : c’est quoi la différence ?</a></li><li><a href="#erreurs">L’IA peut-elle se tromper sur une commande ?</a></li><li><a href="#champ-par-champ">Traitement des commandes avec l’IA : qu’est-ce qui peut rater, champ par champ ?</a></li><li><a href="#criteres">Que doit savoir faire un logiciel de traitement des commandes avec IA générative ?</a></li><li><a href="#donnees">Et les données de tes clients, avec le RGPD ?</a></li><li><a href="#vaut-le-coup">À partir de combien de commandes ça vaut le coup ?</a></li><li><a href="#chatgpt-ou-logiciel">ChatGPT à côté, ou l’IA branchée dans ton logiciel ?</a></li><li><a href="#pas-a-pas">Comment faire un premier essai, étape par étape ?</a></li></ol></nav>
   <article class="prose guide">
 <h2 id="ou-elle-aide">Où l’IA aide vraiment dans un logiciel&nbsp;?</h2>
 <p>Oublie l’image du robot qui fait tout. Dans un logiciel de gestion, l’IA est surtout utile là où <strong>quelqu’un lit quelque chose de mal rangé pour le recopier proprement</strong> :</p>
@@ -412,6 +420,19 @@
 </ul>
 <p>L’IA aide à interpréter les messages, tandis que le logiciel applique des règles fixes pour contrôler les informations. Une personne garde la main sur les cas ambigus et la validation finale. Pour choisir par quoi commencer dans ton entreprise, lis notre guide sur <a href="/blog/taches-a-automatiser-en-premier/">les tâches à automatiser en premier</a> et notre page sur les <a href="/ia/">agents IA pour entreprise</a>.</p>
 
+<h2 id="criteres">Que doit savoir faire un logiciel de traitement des commandes avec IA générative&nbsp;?</h2>
+<p>Que tu prennes un logiciel du marché ou que tu en fasses développer un, vérifie ces sept points pendant une démonstration, avec des commandes fictives ou bien anonymisées qui ressemblent aux tiennes :</p>
+<ul>
+  <li><strong>Lire les formats que tu reçois</strong> : mail, PDF, photo, message. Si tes clients envoient des photos, un logiciel qui ne lit que les PDF ne suffit pas.</li>
+  <li><strong>Montrer le document d’origine</strong> à côté de la commande préparée, pour comparer sans chercher.</li>
+  <li><strong>Contrôler avec des règles fixes</strong> : le client, la référence et le prix sont comparés à ton fichier client, à ton catalogue et à tes tarifs. Ce n’est pas à l’IA de dire s’ils sont bons.</li>
+  <li><strong>Signaler les champs douteux ou manquants</strong>, au lieu de les remplir avec une valeur plausible.</li>
+  <li><strong>Exiger la validation d’une personne</strong> avant que la commande parte en préparation. La CNIL recommande de garder un regard critique sur ce que produit une IA générative et de le vérifier (<a href="https://www.cnil.fr/fr/les-questions-reponses-de-la-cnil-sur-lutilisation-dun-systeme-dia-generative">questions-réponses de la CNIL</a>, page relue le 28/12/2026).</li>
+  <li><strong>Garder une trace</strong> : ce que l’IA a lu, ce qui a été corrigé, qui a validé et quand.</li>
+  <li><strong>Dire où vont les données</strong> : quel fournisseur d’IA reçoit la commande, dans quel pays, combien de temps il la garde, et s’il peut s’en servir pour entraîner ses modèles. Demande une réponse écrite.</li>
+</ul>
+<p>Pose aussi cette question au vendeur : « Que se passe-t-il quand l’IA ne sait pas ? » Demande à voir le cas à l’écran, avec une commande incomplète. Tu sauras si le logiciel signale le doute ou s’il le cache.</p>
+
 <h2 id="donnees">Et les données de tes clients, avec le RGPD&nbsp;?</h2>
 <p>Une commande contient des données personnelles : un nom, une adresse, un téléphone. Les confier à une IA, c’est les confier à un prestataire. Quelques règles simples :</p>
 <ul>
@@ -439,8 +460,8 @@
 <p class="g-astuce"><span>Le repère</span>Parfois, la meilleure solution n’est pas l’IA mais <strong>un bon formulaire</strong>. Si tes clients professionnels commandent souvent les mêmes produits, un espace de commande en ligne où ils choisissent eux-mêmes références et quantités t’évite de ressaisir leurs commandes et limite les erreurs de lecture. L’IA reste utile pour ceux qui continueront à t’écrire par mail.</p>
 
 <h2 id="chatgpt-ou-logiciel">ChatGPT à côté, ou l’IA branchée dans ton logiciel&nbsp;?</h2>
-<p>Coller une commande dans ChatGPT ou Claude pour qu’il la remette au propre, c’est bien pour <strong>tester l’idée</strong>, avec des exemples fictifs ou bien anonymisés : sans nom, adresse, téléphone ni détail qui permette de reconnaître le client. Pour le quotidien, c’est vite limité : il faut souvent recopier le résultat et organiser soi-même les vérifications, et avec une version grand public, les données partent sans cadre.</p>
-<p>Branchée dans ton logiciel, l’IA ne reçoit que ce dont elle a besoin, son résultat arrive directement au bon endroit, il est contrôlé par les règles du logiciel, et tout peut rester tracé si c’est prévu. Beaucoup de logiciels du marché ajoutent aujourd’hui des fonctions d’IA : regarde d’abord ce que le tien propose. Si ta façon de travailler est particulière, l’IA peut être intégrée à un <a href="/logiciels/">logiciel sur mesure</a>, ou ajoutée en lien avec tes outils actuels (voir notre guide pour <a href="/blog/connecter-ses-outils/">connecter tes outils entre eux</a>).</p>
+<p>Coller une commande dans ChatGPT ou Claude pour qu’il la remette au propre, c’est bien pour <strong>tester l’idée</strong>, avec des exemples fictifs ou bien anonymisés : sans nom, adresse, téléphone ni détail qui permette de reconnaître le client. Pour le quotidien, c’est vite limité : il faut souvent recopier le résultat et organiser soi-même les vérifications, et une version grand public n’apporte pas les mêmes garanties contractuelles qu’une offre prévue pour les entreprises.</p>
+<p>Branchée dans ton logiciel, l’IA peut être réglée pour ne recevoir que ce dont elle a besoin. Son résultat arrive directement au bon endroit, il est contrôlé par les règles du logiciel, et tout peut rester tracé si c’est prévu. Beaucoup de logiciels du marché ajoutent aujourd’hui des fonctions d’IA : regarde d’abord ce que le tien propose. Si ta façon de travailler est particulière, l’IA peut être intégrée à un <a href="/logiciels/">logiciel sur mesure</a>, ou ajoutée en lien avec tes outils actuels (voir notre guide pour <a href="/blog/connecter-ses-outils/">connecter tes outils entre eux</a>).</p>
 
 <h2 id="pas-a-pas">Comment faire un premier essai, étape par étape&nbsp;?</h2>
 <ol class="g-etapes">
@@ -458,6 +479,7 @@
   <details><summary>Un agent IA peut-il saisir mes commandes tout seul&nbsp;?</summary><p>Il peut les préparer, mais il ne devrait pas les valider seul, surtout au début : il peut mal lire ou combler une information manquante. Le bon réglage : l’IA prépare, le logiciel vérifie, une personne valide d’un clic.</p></details>
   <details><summary>L’IA sait-elle lire une commande manuscrite ou une photo&nbsp;?</summary><p>Souvent, oui, mais moins bien qu’un PDF propre. Plus l’écriture ou la photo est mauvaise, plus il faut vérifier. Teste avec tes propres documents, les pires compris, avant de t’engager.</p></details>
   <details><summary>Puis-je utiliser ChatGPT pour saisir mes commandes&nbsp;?</summary><p>Pour tester l’idée avec des exemples fictifs ou bien anonymisés, oui. Pour les vraies commandes de tes clients, évite la version grand public : utilise une offre pour les entreprises encadrée par un contrat, idéalement branchée à ton logiciel pour que tout soit vérifié.</p></details>
+  <details><summary>C’est quoi, un logiciel de traitement des commandes avec GPT&nbsp;?</summary><p>C’est un logiciel relié aux modèles GPT d’OpenAI, l’entreprise qui édite ChatGPT : il leur envoie la commande reçue, récupère les informations lues et prépare la commande à valider. Tu n’as donc pas à copier-coller chaque message dans ChatGPT, et le logiciel peut contrôler le résultat avec tes propres règles. OpenAI indique que les données envoyées par cette connexion technique (l’API) ne servent pas, par défaut, à entraîner ses modèles GPT, mais certaines peuvent être conservées (<a href="https://developers.openai.com/api/docs/guides/your-data">page d’OpenAI</a>, en anglais, lue le 28/12/2026) : vérifie la durée et le lieu dans le contrat.</p></details>
   <details><summary>Que se passe-t-il si un client change la forme de ses bons de commande&nbsp;?</summary><p>L’IA peut lire des documents dont la mise en page change, sans forcément avoir besoin d’un modèle prédéfini. Surveille quand même de près les premières commandes au nouveau format pour repérer les éventuelles erreurs.</p></details>
   <details><summary>L’IA va-t-elle remplacer la personne qui saisit les commandes&nbsp;?</summary><p>Pas forcément. Elle peut surtout changer son travail : moins de recopie, plus de vérification, de suivi des clients et de gestion des cas difficiles. Tout dépend du volume de commandes et des tâches à traiter.</p></details>
   <details><summary>Faut-il changer de logiciel pour ajouter de l’IA&nbsp;?</summary><p>Pas forcément. Regarde d’abord si ton logiciel propose déjà des fonctions d’IA, ou s’il peut être relié à un outil qui en a. Un logiciel sur mesure se justifie quand ta façon de travailler ne rentre dans aucun outil existant.</p></details>
